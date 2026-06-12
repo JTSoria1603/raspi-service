@@ -21,6 +21,13 @@ from app.logging_config import configure_logging
 configure_logging()
 logger = logging.getLogger(__name__)
 
+from app.models import (
+    DashboardStateResponse,
+    DebugSnapshotResponse,
+    HealthResponse,
+    PublicConfigResponse,
+    SystemSnapshotResponse,
+)
 from app.rendering import weather_icon_bytes
 from app.state import DashboardController
 
@@ -64,25 +71,17 @@ app = FastAPI(title="TFT Dashboard API", lifespan=lifespan)
 app.mount("/web", StaticFiles(directory=WEB_DIR), name="web")
 
 
-@app.get("/health")
+@app.get("/health", response_model=HealthResponse)
 def health():
     return {"ok": True}
 
 
-@app.get("/debug/display")
+@app.get("/debug/display", response_model=DashboardStateResponse)
 def debug_display():
-    state = controller.state()
-    return {
-        "screen": state["screen"],
-        "available_screens": state["available_screens"],
-        "display_enabled": state["display_enabled"],
-        "display_error": state["display_error"],
-        "last_render_at": state["last_render_at"],
-        "render_count": state["render_count"],
-    }
+    return controller.state()
 
 
-@app.get("/debug/snapshot")
+@app.get("/debug/snapshot", response_model=DebugSnapshotResponse)
 def debug_snapshot():
     return controller.debug()
 
@@ -92,14 +91,17 @@ def web_ui():
     return FileResponse(WEB_INDEX_PATH)
 
 
-@app.get("/state")
+@app.get("/state", response_model=DashboardStateResponse)
 def state():
     return controller.state()
 
 
-@app.get("/config")
+@app.get("/config", response_model=PublicConfigResponse)
 def public_config():
-    return {"weather_display_name": WEATHER_DISPLAY_NAME}
+    return {
+        "weather_display_name": WEATHER_DISPLAY_NAME,
+        "refresh_seconds": REFRESH_SECONDS,
+    }
 
 
 @app.get("/logo.png")
@@ -122,12 +124,12 @@ def weather_icon_png(size: int = 128):
     return StreamingResponse(icon, media_type="image/png")
 
 
-@app.get("/system")
+@app.get("/system", response_model=SystemSnapshotResponse)
 def system():
     return controller.system()
 
 
-@app.post("/screen/{screen_name}")
+@app.post("/screen/{screen_name}", response_model=DashboardStateResponse)
 def set_screen(screen_name: str):
     result = controller.set_screen(screen_name)
     if result is None:
@@ -135,17 +137,17 @@ def set_screen(screen_name: str):
     return result
 
 
-@app.post("/nav/next")
+@app.post("/nav/next", response_model=DashboardStateResponse)
 def nav_next():
     return controller.next_screen()
 
 
-@app.post("/nav/prev")
+@app.post("/nav/prev", response_model=DashboardStateResponse)
 def nav_previous():
     return controller.previous_screen()
 
 
-@app.post("/refresh")
+@app.post("/refresh", response_model=DashboardStateResponse)
 def refresh():
     return controller.refresh()
 

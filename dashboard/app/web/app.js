@@ -2,7 +2,8 @@
     const statusText = document.getElementById("status");
     const dot = document.getElementById("dot");
     let publicConfig = {
-      weather_display_name: "Concepcion"
+      weather_display_name: "Concepcion",
+      refresh_seconds: 3
     };
 
     function escapeText(value) {
@@ -314,7 +315,8 @@
         publicConfig = await api("/config");
       } catch (error) {
         publicConfig = {
-          weather_display_name: "Concepcion"
+          weather_display_name: "Concepcion",
+          refresh_seconds: 3
         };
       }
     }
@@ -355,5 +357,8 @@
       }
     }
 
-    loadConfig().then(tick);
-    setInterval(tick, 1000);
+    loadConfig().then(() => {
+      tick();
+      const intervalMs = Math.max(1000, Number(publicConfig.refresh_seconds || 3) * 1000);
+      setInterval(tick, intervalMs);
+    });
