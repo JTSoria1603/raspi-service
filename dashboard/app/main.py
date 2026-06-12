@@ -28,8 +28,8 @@ from app.models import (
     PublicConfigResponse,
     SystemSnapshotResponse,
 )
-from app.rendering import weather_icon_bytes
 from app.state import DashboardController
+from app.weather_icons import weather_icon_bytes
 
 
 controller = DashboardController()

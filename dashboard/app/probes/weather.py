@@ -1,6 +1,4 @@
-import logging
-import time
-
+from app.cache import cached
 from app.config import WEATHER_LOCATION
 
 try:
@@ -10,9 +8,6 @@ except ImportError:
 
 
 WEATHER_TTL_SECONDS = 600
-_weather_cache = None
-_weather_cache_at = 0
-logger = logging.getLogger(__name__)
 
 UNKNOWN_WEATHER = {
     "temp": "--",
@@ -29,16 +24,10 @@ UNKNOWN_WEATHER = {
 
 
 def get_weather():
-    global _weather_cache, _weather_cache_at
+    def load():
+        if requests is None:
+            raise RuntimeError("requests is not installed")
 
-    now = time.monotonic()
-    if _weather_cache and now - _weather_cache_at < WEATHER_TTL_SECONDS:
-        return _weather_cache
-
-    if requests is None:
-        return UNKNOWN_WEATHER
-
-    try:
         data = requests.get(
             f"https://wttr.in/{WEATHER_LOCATION}?format=j1",
             timeout=5,
@@ -50,7 +39,7 @@ def get_weather():
         if icon_values:
             icon_url = icon_values[0].get("value", "") or ""
 
-        _weather_cache = {
+        return {
             "temp": current.get("temp_C", "--"),
             "feels_like": current.get("FeelsLikeC", "--"),
             "desc": current.get("weatherDesc", [{"value": "unknown"}])[0].get("value", "unknown"),
@@ -62,10 +51,5 @@ def get_weather():
             "pressure_mb": current.get("pressure", "--"),
             "observed_at": current.get("localObsDateTime", "--"),
         }
-        _weather_cache_at = now
-        return _weather_cache
-    except Exception as exc:
-        logger.warning("Weather probe failed: %s", exc)
-        if _weather_cache:
-            return _weather_cache
-        return UNKNOWN_WEATHER
+
+    return cached("weather", WEATHER_TTL_SECONDS, UNKNOWN_WEATHER, load)

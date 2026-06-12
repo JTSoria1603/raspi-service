@@ -16,6 +16,8 @@ def cached(key, ttl_seconds, fallback, loader):
         value = loader()
     except Exception as exc:
         logger.warning("Probe %s failed: %s", key, exc)
+        if value is not None:
+            return value
         value = fallback
 
     _ttl_cache[key] = now, value
