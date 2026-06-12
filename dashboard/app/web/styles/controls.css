@@ -1,0 +1,51 @@
+    .controls {
+      display: grid;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      position: sticky;
+      top: 16px;
+    }
+
+    .screen-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    button {
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:hover {
+      border-color: var(--cyan);
+    }
+
+    button.active {
+      border-color: var(--cyan);
+      color: #071116;
+      background: var(--cyan);
+      font-weight: 700;
+    }
+
+    button.icon {
+      font-size: 18px;
+      font-weight: 700;
+    }
+

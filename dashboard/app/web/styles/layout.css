@@ -1,0 +1,27 @@
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(320px, 1fr) minmax(210px, 240px);
+      gap: clamp(12px, 2vw, 18px);
+      align-items: start;
+    }
+
+    .display-wrap {
+      background: #050607;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: clamp(14px, 3vw, 24px);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .display {
+      width: min(100%, 640px, calc(100vh - 190px));
+      min-width: 0;
+      aspect-ratio: 1;
+      margin: 0 auto;
+      background: #000;
+      border: 1px solid #1f2933;
+      position: relative;
+      overflow: hidden;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, Helvetica, sans-serif;
+      container-type: inline-size;
+    }

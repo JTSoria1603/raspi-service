@@ -1,0 +1,116 @@
+    .weather-body {
+      position: absolute;
+      left: 5.5%;
+      right: 5.5%;
+      top: 21%;
+      bottom: 19%;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 3%;
+    }
+
+    .weather-place {
+      color: #00e7ef;
+      font-size: clamp(16px, 5.4cqw, 28px);
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: 0 0 9px rgba(0, 231, 239, 0.35);
+    }
+
+    .weather-main {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 4%;
+    }
+
+    .weather-temp {
+      color: #00e7ef;
+      font-size: clamp(34px, 12cqw, 62px);
+      font-weight: 900;
+      line-height: 0.95;
+      text-shadow: 0 0 12px rgba(0, 231, 239, 0.35);
+    }
+
+    .weather-icon {
+      width: clamp(72px, 22cqw, 116px);
+      height: clamp(54px, 17cqw, 88px);
+      position: relative;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+    }
+
+    .weather-icon::before,
+    .weather-icon::after,
+    .weather-icon span {
+      content: "";
+      position: absolute;
+      background: #fff;
+      border-radius: 999px;
+    }
+
+    .weather-icon::before {
+      left: 5%;
+      right: 5%;
+      bottom: 10%;
+      height: 38%;
+    }
+
+    .weather-icon::after {
+      left: 30%;
+      top: 4%;
+      width: 42%;
+      height: 68%;
+    }
+
+    .weather-icon span:first-child {
+      left: 11%;
+      top: 28%;
+      width: 40%;
+      height: 52%;
+    }
+
+    .weather-icon span:last-child {
+      right: 10%;
+      top: 35%;
+      width: 34%;
+      height: 44%;
+    }
+
+    .weather-desc {
+      color: #fff;
+      font-size: clamp(16px, 5.2cqw, 27px);
+      font-weight: 850;
+      line-height: 1.1;
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2%;
+      align-self: end;
+    }
+
+    .weather-tile {
+      border: 1px solid #24313f;
+      background: #05090d;
+      padding: 5% 6%;
+      min-height: 0;
+    }
+
+    .weather-tile span {
+      display: block;
+      color: #00e7ef;
+      font-size: clamp(9px, 3cqw, 15px);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+
+    .weather-tile strong {
+      display: block;
+      color: #fff;
+      font-size: clamp(12px, 4cqw, 21px);
+      font-weight: 900;
+      line-height: 1;
+    }
+

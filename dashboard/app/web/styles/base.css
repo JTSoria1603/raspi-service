@@ -1,0 +1,70 @@
+    :root {
+      color-scheme: dark;
+      --bg: #080a0d;
+      --panel: #11161c;
+      --panel-2: #171d24;
+      --line: #2b3541;
+      --text: #e9f0f7;
+      --muted: #9aa8b7;
+      --cyan: #21d4fd;
+      --green: #00ff47;
+      --amber: #f5c542;
+      --red: #ff5a66;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #17202a 0, var(--bg) 42rem);
+      color: var(--text);
+      font-family: "Trebuchet MS", "Segoe UI", Arial, Helvetica, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: clamp(14px, 3vw, 32px);
+      letter-spacing: 0;
+    }
+
+    main {
+      width: min(100%, 980px);
+      display: grid;
+      gap: clamp(12px, 2vw, 18px);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 24px;
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .dot.on {
+      background: var(--green);
+    }
