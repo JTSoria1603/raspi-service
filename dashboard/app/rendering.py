@@ -87,6 +87,17 @@ def draw_compact_header(draw, font, title):
 def draw_footer(draw, font, snapshot):
     draw.line((0, 110, DISPLAY_WIDTH, 110), fill="blue")
 
+    net_status = "OK" if snapshot.internet_online else "OFF"
+    net_color = "green" if snapshot.internet_online else "red"
+
+    draw.text((4, 116), f"NET:{net_status}", font=font, fill=net_color)
+    draw.text((54, 116), f"UP:{snapshot.uptime}", font=font, fill="white")
+    draw.ellipse((116, 116, 125, 125), fill=net_color)
+
+
+def draw_home_footer(draw, font, snapshot):
+    draw.line((0, 110, DISPLAY_WIDTH, 110), fill="blue")
+
     if snapshot.tailscale_ip != "No TS":
         draw.text((4, 116), f"TS:{snapshot.tailscale_ip}", font=font, fill="white")
     else:

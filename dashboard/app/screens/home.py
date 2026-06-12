@@ -1,7 +1,7 @@
 from app.rendering import (
     LOGO,
-    draw_footer,
     draw_header,
+    draw_home_footer,
     draw_temperature,
     draw_weather_icon,
     new_canvas,
@@ -23,6 +23,6 @@ def render(snapshot):
     draw_weather_icon(draw, snapshot.weather_desc, x=73, y=91)
 
     image.paste(LOGO, (86, 45), LOGO)
-    draw_footer(draw, font, snapshot)
+    draw_home_footer(draw, font, snapshot)
 
     return image

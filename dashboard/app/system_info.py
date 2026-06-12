@@ -18,6 +18,9 @@ except ImportError:
 WEATHER_TTL_SECONDS = 600
 _weather_cache = None
 _weather_cache_at = 0
+INTERNET_TTL_SECONDS = 5
+_internet_cache = None
+_internet_cache_at = 0
 
 UNKNOWN_WEATHER = {
     "temp": "--",
@@ -38,6 +41,7 @@ class SystemSnapshot:
     network_rx: str
     network_tx: str
     network_up_interfaces: int
+    internet_online: bool
     tailscale_ip: str
     tailscale_online: bool
     cpu_percent: float
@@ -122,6 +126,23 @@ def get_up_interface_count():
         )
     except Exception:
         return 0
+
+
+def is_internet_online():
+    global _internet_cache, _internet_cache_at
+
+    now = time.monotonic()
+    if _internet_cache is not None and now - _internet_cache_at < INTERNET_TTL_SECONDS:
+        return _internet_cache
+
+    try:
+        with socket.create_connection(("1.1.1.1", 53), timeout=1):
+            _internet_cache = True
+    except Exception:
+        _internet_cache = False
+
+    _internet_cache_at = now
+    return _internet_cache
 
 
 def get_tailscale_ip():
@@ -276,6 +297,7 @@ def get_system_snapshot():
         network_rx=network_rx,
         network_tx=network_tx,
         network_up_interfaces=get_up_interface_count(),
+        internet_online=is_internet_online(),
         tailscale_ip=get_tailscale_ip(),
         tailscale_online=is_tailscale_online(),
         cpu_percent=get_cpu_percent(),
