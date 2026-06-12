@@ -6,7 +6,7 @@ from PIL import Image
 from app.config import SCREEN_ORDER
 from app.display import DisplayDriver
 from app.screens import home, network, system, weather
-from app.system_info import get_system_snapshot
+from app.snapshot import get_system_snapshot
 
 
 SCREEN_RENDERERS = {

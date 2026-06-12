@@ -1,0 +1,57 @@
+import time
+
+try:
+    import requests
+except ImportError:
+    requests = None
+
+
+WEATHER_TTL_SECONDS = 600
+_weather_cache = None
+_weather_cache_at = 0
+
+UNKNOWN_WEATHER = {
+    "temp": "--",
+    "feels_like": "--",
+    "desc": "unknown",
+    "humidity": "--",
+    "wind_kmph": "--",
+    "precip_mm": "--",
+    "pressure_mb": "--",
+    "observed_at": "--",
+}
+
+
+def get_weather():
+    global _weather_cache, _weather_cache_at
+
+    now = time.monotonic()
+    if _weather_cache and now - _weather_cache_at < WEATHER_TTL_SECONDS:
+        return _weather_cache
+
+    if requests is None:
+        return UNKNOWN_WEATHER
+
+    try:
+        data = requests.get(
+            "https://wttr.in/Concepcion,Tucuman,Argentina?format=j1",
+            timeout=5,
+        ).json()
+
+        current = data["current_condition"][0]
+        _weather_cache = {
+            "temp": current.get("temp_C", "--"),
+            "feels_like": current.get("FeelsLikeC", "--"),
+            "desc": current.get("weatherDesc", [{"value": "unknown"}])[0].get("value", "unknown"),
+            "humidity": current.get("humidity", "--"),
+            "wind_kmph": current.get("windspeedKmph", "--"),
+            "precip_mm": current.get("precipMM", "--"),
+            "pressure_mb": current.get("pressure", "--"),
+            "observed_at": current.get("localObsDateTime", "--"),
+        }
+        _weather_cache_at = now
+        return _weather_cache
+    except Exception:
+        if _weather_cache:
+            return _weather_cache
+        return UNKNOWN_WEATHER
