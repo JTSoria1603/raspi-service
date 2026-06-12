@@ -16,7 +16,7 @@
 
     .network-primary span,
     .network-tile span {
-      color: #00ff47;
+      color: var(--screen-green);
       font-size: clamp(11px, 3.5cqw, 18px);
       font-weight: 850;
       line-height: 1;
@@ -24,11 +24,11 @@
 
     .network-primary strong {
       display: block;
-      color: #fff;
+      color: var(--screen-text);
       font-size: clamp(22px, 7.5cqw, 38px);
       font-weight: 900;
       line-height: 1;
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+      text-shadow: 0 0 8px var(--screen-shadow);
     }
 
     .network-grid {
@@ -38,8 +38,8 @@
     }
 
     .network-tile {
-      border: 1px solid #24313f;
-      background: #05090d;
+      border: 1px solid var(--screen-tile-border);
+      background: var(--screen-tile-bg);
       padding: 5%;
       min-height: 0;
     }
@@ -50,7 +50,7 @@
 
     .network-tile strong {
       display: block;
-      color: #fff;
+      color: var(--screen-text);
       font-size: clamp(14px, 4.5cqw, 23px);
       font-weight: 900;
       line-height: 1.05;
@@ -59,6 +59,6 @@
     }
 
     .network-status {
-      color: #00ff47;
+      color: var(--screen-green);
     }
 

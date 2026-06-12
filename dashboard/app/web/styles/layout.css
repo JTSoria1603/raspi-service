@@ -18,7 +18,7 @@
       min-width: 0;
       aspect-ratio: 1;
       margin: 0 auto;
-      background: #000;
+      background: var(--screen-bg);
       border: 1px solid var(--display-border);
       position: relative;
       overflow: hidden;

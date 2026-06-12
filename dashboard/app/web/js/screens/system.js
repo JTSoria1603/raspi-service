@@ -11,7 +11,7 @@ export function renderSystemScreen(sys) {
       </div>
 
       <div class="system-body">
-        <div class="system-line" style="--metric-color:#dfe600">
+        <div class="system-line" style="--metric-color:var(--screen-yellow)">
           <div class="system-labels">
             <span class="name">CPU ${Math.round(sys.cpu_percent)}%</span>
             <span class="value">${escapeText(tempText(sys.cpu_temp))}</span>
@@ -19,7 +19,7 @@ export function renderSystemScreen(sys) {
           <div class="system-bar"><div class="system-fill" style="--percent:${percentStyle(sys.cpu_percent)}"></div></div>
         </div>
 
-        <div class="system-line" style="--metric-color:#00e7ef">
+        <div class="system-line" style="--metric-color:var(--screen-cyan)">
           <div class="system-labels">
             <span class="name">RAM ${Math.round(sys.ram_percent)}%</span>
             <span></span>
@@ -27,7 +27,7 @@ export function renderSystemScreen(sys) {
           <div class="system-bar"><div class="system-fill" style="--percent:${percentStyle(sys.ram_percent)}"></div></div>
         </div>
 
-        <div class="system-line" style="--metric-color:#00ff47">
+        <div class="system-line" style="--metric-color:var(--screen-green)">
           <div class="system-labels">
             <span class="name">DSK ${Math.round(sys.disk_percent)}%</span>
             <span></span>
@@ -42,7 +42,7 @@ export function renderSystemScreen(sys) {
 
         <div class="system-extra">
           <div class="system-chip"><span>PROC:</span><strong>${escapeText(sys.process_count)}</strong></div>
-          <div class="system-chip"><span>NET:</span><strong style="color:${sys.internet_online ? "#00ff47" : "#ff3b4f"}">${sys.internet_online ? "OK" : "OFF"}</strong></div>
+          <div class="system-chip"><span>NET:</span><strong style="color:${sys.internet_online ? "var(--screen-green)" : "var(--red)"}">${sys.internet_online ? "OK" : "OFF"}</strong></div>
           <div class="system-chip"><span>IF:</span><strong>${escapeText(sys.network_interface)}</strong></div>
           <div class="system-chip"><span>LINKS:</span><strong>${escapeText(sys.network_up_interfaces)}</strong></div>
           <div class="system-chip"><span>RX:</span><strong>${escapeText(sys.network_rx)}</strong></div>

@@ -2,7 +2,7 @@
       position: absolute;
       inset: 0;
       padding: 5.5%;
-      color: #fff;
+      color: var(--screen-text);
     }
 
     .screen-head {
@@ -11,7 +11,7 @@
       gap: 8px;
       align-items: start;
       min-height: 24%;
-      border-bottom: 4px solid #001cff;
+      border-bottom: 4px solid var(--screen-blue);
     }
 
     .welcome {
@@ -25,15 +25,15 @@
       font-size: clamp(24px, 8.5cqw, 43px);
       font-weight: 900;
       letter-spacing: 0;
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.32);
+      text-shadow: 0 0 8px var(--screen-shadow);
     }
 
     .welcome span {
-      color: #00e7ef;
+      color: var(--screen-cyan);
       font-size: clamp(22px, 8cqw, 40px);
       font-weight: 900;
       letter-spacing: 0;
-      text-shadow: 0 0 10px rgba(0, 231, 239, 0.32);
+      text-shadow: 0 0 10px color-mix(in srgb, var(--screen-cyan), transparent 62%);
     }
 
     .home-body {
@@ -70,8 +70,8 @@
     }
 
     .readout .value {
-      color: #f5f7fb;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.28);
+      color: var(--screen-text);
+      text-shadow: 0 0 10px var(--screen-shadow);
     }
 
     .readout.compact {
@@ -114,7 +114,7 @@
       right: 5.5%;
       bottom: 5.5%;
       height: 13%;
-      border-top: 4px solid #001cff;
+      border-top: 4px solid var(--screen-blue);
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 8px;
@@ -125,13 +125,13 @@
       font-size: clamp(20px, 7.2cqw, 36px);
       font-weight: 900;
       line-height: 1;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.26);
+      text-shadow: 0 0 10px var(--screen-shadow);
     }
 
     .tail-dot {
       width: clamp(22px, 7.2cqw, 38px);
       aspect-ratio: 1;
       border-radius: 50%;
-      background: #07940f;
-      box-shadow: 0 0 10px rgba(7, 148, 15, 0.55);
+      background: var(--screen-green);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--screen-green), transparent 45%);
     }

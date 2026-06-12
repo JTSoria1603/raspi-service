@@ -16,17 +16,17 @@ export function renderHome(sys) {
 
       <div class="home-body">
         <div class="readouts">
-          <div class="readout" style="--readout-color:#00ff47">
+          <div class="readout" style="--readout-color:var(--screen-green)">
             <span class="label">IP:</span>
             <span class="value">${escapeText(sys.local_ip)}</span>
           </div>
-          <div class="readout compact" style="--readout-color:#dfe600">
+          <div class="readout compact" style="--readout-color:var(--screen-yellow)">
             <span class="label">CPU:${escapeText(tempText(sys.cpu_temp))}</span>
           </div>
-          <div class="readout compact" style="--readout-color:#dfe600">
+          <div class="readout compact" style="--readout-color:var(--screen-yellow)">
             <span class="label">RAM:${Math.round(sys.ram_percent)}%</span>
           </div>
-          <div class="readout compact" style="--readout-color:#00e7ef">
+          <div class="readout compact" style="--readout-color:var(--screen-cyan)">
             <span class="label">Clima:${escapeText(tempText(sys.weather_temp))}</span>
           </div>
         </div>

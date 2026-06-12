@@ -29,14 +29,14 @@
     }
 
     .system-labels .value {
-      color: #fff;
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.24);
+      color: var(--screen-text);
+      text-shadow: 0 0 8px var(--screen-shadow);
     }
 
     .system-bar {
       height: clamp(7px, 2cqw, 11px);
-      border: 2px solid #fff;
-      background: #050505;
+      border: 2px solid var(--screen-text);
+      background: var(--screen-bar-bg);
     }
 
     .system-fill {
@@ -49,7 +49,7 @@
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 3%;
-      color: #fff;
+      color: var(--screen-text);
       font-size: clamp(12px, 4cqw, 20px);
       font-weight: 800;
       line-height: 1;
@@ -63,15 +63,15 @@
     }
 
     .system-chip {
-      border: 1px solid #24313f;
-      background: #05090d;
+      border: 1px solid var(--screen-tile-border);
+      background: var(--screen-tile-bg);
       padding: 7% 8%;
       min-width: 0;
     }
 
     .system-chip span {
       display: block;
-      color: #00e7ef;
+      color: var(--screen-cyan);
       font-size: clamp(8px, 2.7cqw, 14px);
       font-weight: 800;
       line-height: 1;
@@ -80,7 +80,7 @@
 
     .system-chip strong {
       display: block;
-      color: #fff;
+      color: var(--screen-text);
       font-size: clamp(10px, 3.4cqw, 18px);
       font-weight: 900;
       line-height: 1;

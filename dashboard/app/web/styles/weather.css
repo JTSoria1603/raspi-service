@@ -10,11 +10,11 @@
     }
 
     .weather-place {
-      color: #00e7ef;
+      color: var(--screen-cyan);
       font-size: clamp(16px, 5.4cqw, 28px);
       font-weight: 900;
       line-height: 1;
-      text-shadow: 0 0 9px rgba(0, 231, 239, 0.35);
+      text-shadow: 0 0 9px color-mix(in srgb, var(--screen-cyan), transparent 60%);
     }
 
     .weather-main {
@@ -25,18 +25,18 @@
     }
 
     .weather-temp {
-      color: #00e7ef;
+      color: var(--screen-cyan);
       font-size: clamp(34px, 12cqw, 62px);
       font-weight: 900;
       line-height: 0.95;
-      text-shadow: 0 0 12px rgba(0, 231, 239, 0.35);
+      text-shadow: 0 0 12px color-mix(in srgb, var(--screen-cyan), transparent 60%);
     }
 
     .weather-icon {
       width: clamp(72px, 22cqw, 116px);
       height: clamp(54px, 17cqw, 88px);
       position: relative;
-      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+      filter: drop-shadow(0 0 10px var(--screen-shadow));
     }
 
     .weather-api-icon {
@@ -44,7 +44,7 @@
       height: clamp(54px, 17cqw, 88px);
       object-fit: contain;
       image-rendering: auto;
-      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.35));
+      filter: drop-shadow(0 0 12px var(--screen-shadow));
     }
 
     .weather-icon::before,
@@ -65,7 +65,7 @@
     .weather-icon.thunder::before,
     .weather-icon.thunder::after,
     .weather-icon.thunder span {
-      background: #fff;
+      background: var(--screen-icon-cloud);
       border-radius: 999px;
     }
 
@@ -109,9 +109,9 @@
       width: clamp(62px, 18cqw, 100px);
       height: clamp(62px, 18cqw, 100px);
       border-radius: 50%;
-      background: #ffd21f;
-      box-shadow: 0 0 18px rgba(255, 210, 31, 0.7);
-      filter: drop-shadow(0 0 12px rgba(255, 210, 31, 0.6));
+      background: var(--screen-icon-sun);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--screen-icon-sun), transparent 35%);
+      filter: drop-shadow(0 0 12px color-mix(in srgb, var(--screen-icon-sun), transparent 42%));
     }
 
     .weather-icon.sun::before,
@@ -123,9 +123,9 @@
       left: 45%;
       top: -32%;
       border-radius: 999px;
-      background: #ffd21f;
+      background: var(--screen-icon-sun);
       transform-origin: 50% 360%;
-      box-shadow: 0 0 10px rgba(255, 210, 31, 0.55);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--screen-icon-sun), transparent 45%);
     }
 
     .weather-icon.sun::after {
@@ -150,9 +150,9 @@
       width: 56%;
       height: 28%;
       background:
-        linear-gradient(115deg, transparent 0 35%, #21d4fd 36% 49%, transparent 50%),
-        linear-gradient(115deg, transparent 25% 55%, #21d4fd 56% 69%, transparent 70%),
-        linear-gradient(115deg, transparent 50% 75%, #21d4fd 76% 89%, transparent 90%);
+        linear-gradient(115deg, transparent 0 35%, var(--screen-icon-rain) 36% 49%, transparent 50%),
+        linear-gradient(115deg, transparent 25% 55%, var(--screen-icon-rain) 56% 69%, transparent 70%),
+        linear-gradient(115deg, transparent 50% 75%, var(--screen-icon-rain) 76% 89%, transparent 90%);
     }
 
     .weather-icon.thunder i {
@@ -160,13 +160,13 @@
       bottom: -28%;
       width: 26%;
       height: 48%;
-      background: #ffd21f;
+      background: var(--screen-icon-sun);
       clip-path: polygon(45% 0, 8% 55%, 42% 55%, 25% 100%, 92% 40%, 56% 40%, 78% 0);
-      filter: drop-shadow(0 0 8px rgba(255, 210, 31, 0.7));
+      filter: drop-shadow(0 0 8px color-mix(in srgb, var(--screen-icon-sun), transparent 35%));
     }
 
     .weather-desc {
-      color: #fff;
+      color: var(--screen-text);
       font-size: clamp(16px, 5.2cqw, 27px);
       font-weight: 850;
       line-height: 1.1;
@@ -180,15 +180,15 @@
     }
 
     .weather-tile {
-      border: 1px solid #24313f;
-      background: #05090d;
+      border: 1px solid var(--screen-tile-border);
+      background: var(--screen-tile-bg);
       padding: 5% 6%;
       min-height: 0;
     }
 
     .weather-tile span {
       display: block;
-      color: #00e7ef;
+      color: var(--screen-cyan);
       font-size: clamp(9px, 3cqw, 15px);
       font-weight: 800;
       line-height: 1;
@@ -197,7 +197,7 @@
 
     .weather-tile strong {
       display: block;
-      color: #fff;
+      color: var(--screen-text);
       font-size: clamp(12px, 4cqw, 21px);
       font-weight: 900;
       line-height: 1;

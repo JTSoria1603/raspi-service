@@ -20,7 +20,7 @@ export function renderNetworkScreen(sys) {
         <div class="network-grid">
           <div class="network-tile"><span>Interface:</span><strong>${escapeText(sys.network_interface)}</strong></div>
           <div class="network-tile network-mobile-hide"><span>Status:</span><strong class="network-status" style="color:${tailOnline}">${status}</strong></div>
-          <div class="network-tile"><span>Internet:</span><strong style="color:${sys.internet_online ? "#00ff47" : "#ff3b4f"}">${sys.internet_online ? "OK" : "OFF"}</strong></div>
+          <div class="network-tile"><span>Internet:</span><strong style="color:${sys.internet_online ? "var(--screen-green)" : "var(--red)"}">${sys.internet_online ? "OK" : "OFF"}</strong></div>
           <div class="network-tile"><span>Tailscale:</span><strong>${escapeText(tail)}</strong></div>
           <div class="network-tile network-mobile-hide"><span>Links:</span><strong>${escapeText(sys.network_up_interfaces)}</strong></div>
           <div class="network-tile"><span>RX:</span><strong>${escapeText(sys.network_rx)}</strong></div>

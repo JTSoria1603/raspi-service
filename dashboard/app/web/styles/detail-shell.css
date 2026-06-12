@@ -4,12 +4,12 @@
       display: grid;
       gap: 2.8%;
       align-content: start;
-      color: #fff;
+      color: var(--screen-text);
     }
 
     .mirror-title {
       padding-bottom: 3%;
-      border-bottom: 4px solid #001cff;
+      border-bottom: 4px solid var(--screen-blue);
       font-size: clamp(24px, 8cqw, 42px);
       font-weight: 800;
     }
@@ -23,7 +23,7 @@
     }
 
     .mirror-row span {
-      color: #00e7ef;
+      color: var(--screen-cyan);
       font-size: 0.72em;
     }
 
@@ -31,13 +31,13 @@
       position: absolute;
       inset: 0;
       padding: 3.2%;
-      color: #fff;
+      color: var(--screen-text);
       font-family: "Trebuchet MS", "Segoe UI", Arial, Helvetica, sans-serif;
     }
 
     .compact-head {
       height: 16.4%;
-      border-bottom: 4px solid #001cff;
+      border-bottom: 4px solid var(--screen-blue);
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: start;
@@ -54,7 +54,7 @@
       right: 0;
       bottom: 3.2%;
       height: 13%;
-      border-top: 4px solid #001cff;
+      border-top: 4px solid var(--screen-blue);
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: end;
@@ -69,6 +69,6 @@
       width: clamp(14px, 5.6cqw, 28px);
       aspect-ratio: 1;
       border-radius: 50%;
-      background: #00ff47;
-      box-shadow: 0 0 10px rgba(0, 255, 71, 0.55);
+      background: var(--screen-green);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--screen-green), transparent 45%);
     }
