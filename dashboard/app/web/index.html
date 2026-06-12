@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TFT Dashboard</title>
+  <link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <h1>TFT Dashboard</h1>
+      <div class="status"><span id="dot" class="dot"></span><span id="status">loading</span></div>
+    </div>
+
+    <section class="stage">
+      <div class="display-wrap">
+        <div id="preview" class="display" role="img" aria-label="TFT dashboard preview"></div>
+      </div>
+
+      <aside class="controls">
+        <div id="screens" class="screen-grid"></div>
+
+        <div class="nav-grid">
+          <button class="icon" type="button" title="Anterior" onclick="nav('prev')">&lt;</button>
+          <button class="icon" type="button" title="Refrescar" onclick="refresh()">R</button>
+          <button class="icon" type="button" title="Siguiente" onclick="nav('next')">&gt;</button>
+        </div>
+
+      </aside>
+    </section>
+  </main>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>

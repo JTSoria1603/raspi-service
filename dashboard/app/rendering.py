@@ -33,7 +33,7 @@ def new_canvas():
 
 def draw_temperature(draw, x, y, value, font, fill):
     text = str(value).strip()
-    for suffix in ("ºC", "°C", "C"):
+    for suffix in ("\u00baC", "\u00b0C", "C"):
         if text.endswith(suffix):
             text = text[: -len(suffix)]
             break
