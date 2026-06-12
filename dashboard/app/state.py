@@ -97,8 +97,9 @@ class DashboardController:
 
             with self._lock:
                 screen = self.current_screen
+                theme = self.preferences["theme"]
                 renderer = SCREEN_RENDERERS[screen]
-                image = renderer(snapshot)
+                image = renderer(snapshot, theme)
                 self.last_snapshot = snapshot
                 self.last_image = image
                 self.last_render_at = datetime.now().isoformat(timespec="seconds")
