@@ -21,6 +21,7 @@ from app.logging_config import configure_logging
 configure_logging()
 logger = logging.getLogger(__name__)
 
+from app.rendering import weather_icon_bytes
 from app.state import DashboardController
 
 
@@ -108,6 +109,17 @@ def logo_png():
             return FileResponse(path)
 
     raise HTTPException(status_code=404, detail="Logo not found")
+
+
+@app.get("/weather/icon.png")
+def weather_icon_png(size: int = 128):
+    size = max(16, min(size, 256))
+    system_snapshot = controller.system()
+    icon = weather_icon_bytes(system_snapshot.get("weather_icon_url"), size=(size, size))
+    if not icon:
+        raise HTTPException(status_code=404, detail="Weather icon not found")
+
+    return StreamingResponse(icon, media_type="image/png")
 
 
 @app.get("/system")

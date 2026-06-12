@@ -173,7 +173,8 @@
 
     function renderWeatherIcon(sys) {
       if (sys.weather_icon_url) {
-        return `<img class="weather-api-icon" src="${escapeText(sys.weather_icon_url)}" alt="">`;
+        const cacheKey = encodeURIComponent(sys.weather_code || sys.weather_desc || "weather");
+        return `<img class="weather-api-icon" src="/weather/icon.png?size=128&v=${cacheKey}" alt="">`;
       }
 
       const iconClass = weatherIconClass(sys.weather_desc);
