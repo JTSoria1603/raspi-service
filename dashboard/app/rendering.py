@@ -32,7 +32,12 @@ def new_canvas():
 
 
 def draw_temperature(draw, x, y, value, font, fill):
-    text = str(value)
+    text = str(value).strip()
+    for suffix in ("ºC", "°C", "C"):
+        if text.endswith(suffix):
+            text = text[: -len(suffix)]
+            break
+
     draw.text((x, y), text, font=font, fill=fill)
     bbox = draw.textbbox((x, y), text, font=font)
     degree_x = bbox[2] + 2

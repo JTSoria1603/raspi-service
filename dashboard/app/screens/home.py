@@ -16,7 +16,7 @@ def render(snapshot):
     draw.text((4, 40), "IP:", font=font, fill="green")
     draw.text((28, 40), snapshot.local_ip, font=font, fill="white")
 
-    draw.text((4, 58), f"CPU:{snapshot.cpu_temp}", font=font, fill="yellow")
+    draw_temperature(draw, 4, 58, f"CPU:{snapshot.cpu_temp}", font, "yellow")
     draw.text((4, 74), f"RAM:{snapshot.ram_percent:.0f}%", font=font, fill="yellow")
 
     draw_temperature(draw, 4, 94, f"Clima:{snapshot.weather_temp}", font, "cyan")

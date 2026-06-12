@@ -1,4 +1,4 @@
-from app.rendering import draw_compact_header, draw_footer, new_canvas
+from app.rendering import draw_compact_header, draw_footer, draw_temperature, new_canvas
 
 
 def draw_bar(draw, x, y, width, percent, color):
@@ -14,7 +14,7 @@ def render(snapshot):
     draw_compact_header(draw, font, "System")
 
     draw.text((4, 27), f"CPU {snapshot.cpu_percent:.0f}%", font=font, fill="yellow")
-    draw.text((80, 27), snapshot.cpu_temp, font=font, fill="white")
+    draw_temperature(draw, 80, 27, snapshot.cpu_temp, font, "white")
     draw_bar(draw, 4, 39, 116, snapshot.cpu_percent, "yellow")
 
     draw.text((4, 50), f"RAM {snapshot.ram_percent:.0f}%", font=font, fill="cyan")

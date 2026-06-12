@@ -694,6 +694,11 @@ def web_ui():
       }).format(new Date());
     }
 
+    function tempText(value) {
+      const text = String(value ?? "").trim().replace(/(?:ºC|°C|C)$/u, "");
+      return text + "ºC";
+    }
+
     function renderHome(sys) {
       const tail = sys.tailscale_ip && sys.tailscale_ip !== "No TS" ? sys.tailscale_ip : "No IP";
       const tailOnline = sys.tailscale_online ? "#00ff47" : "#ff3b4f";
@@ -714,13 +719,13 @@ def web_ui():
                 <span class="value">${escapeText(sys.local_ip)}</span>
               </div>
               <div class="readout compact" style="--readout-color:#dfe600">
-                <span class="label">CPU:${escapeText(sys.cpu_temp)}</span>
+                <span class="label">CPU:${escapeText(tempText(sys.cpu_temp))}</span>
               </div>
               <div class="readout compact" style="--readout-color:#dfe600">
                 <span class="label">RAM:${Math.round(sys.ram_percent)}%</span>
               </div>
               <div class="readout compact" style="--readout-color:#00e7ef">
-                <span class="label">Clima:${escapeText(sys.weather_temp)}ºC</span>
+                <span class="label">Clima:${escapeText(tempText(sys.weather_temp))}</span>
               </div>
             </div>
 
@@ -756,7 +761,7 @@ def web_ui():
             <div class="system-line" style="--metric-color:#dfe600">
               <div class="system-labels">
                 <span class="name">CPU ${Math.round(sys.cpu_percent)}%</span>
-                <span class="value">${escapeText(sys.cpu_temp)}</span>
+                <span class="value">${escapeText(tempText(sys.cpu_temp))}</span>
               </div>
               <div class="system-bar"><div class="system-fill" style="--percent:${percentStyle(sys.cpu_percent)}"></div></div>
             </div>
@@ -805,14 +810,14 @@ def web_ui():
             <div class="weather-place">Concepcion</div>
             <div class="weather-main">
               <div>
-                <div class="weather-temp">${escapeText(sys.weather_temp)}ºC</div>
+                <div class="weather-temp">${escapeText(tempText(sys.weather_temp))}</div>
                 <div class="weather-desc">${escapeText(sys.weather_desc)}</div>
               </div>
               <div class="weather-icon" aria-hidden="true"><span></span><span></span></div>
             </div>
 
             <div class="weather-grid">
-              <div class="weather-tile"><span>Sensacion:</span><strong>${escapeText(sys.weather_feels_like)}ºC</strong></div>
+              <div class="weather-tile"><span>Sensacion:</span><strong>${escapeText(tempText(sys.weather_feels_like))}</strong></div>
               <div class="weather-tile"><span>Humedad:</span><strong>${escapeText(sys.weather_humidity)}%</strong></div>
               <div class="weather-tile"><span>Viento:</span><strong>${escapeText(sys.weather_wind_kmph)} km/h</strong></div>
               <div class="weather-tile"><span>Lluvia:</span><strong>${escapeText(sys.weather_precip_mm)} mm</strong></div>
@@ -837,7 +842,7 @@ def web_ui():
         ],
         system: [
           ["CPU", Math.round(sys.cpu_percent) + "%"],
-          ["CPU temp", sys.cpu_temp],
+          ["CPU temp", tempText(sys.cpu_temp)],
           ["RAM", Math.round(sys.ram_percent) + "%"],
           ["Disco", Math.round(sys.disk_percent) + "%"],
           ["Uptime", sys.uptime],
@@ -845,8 +850,8 @@ def web_ui():
           ["Procesos", sys.process_count]
         ],
         weather: [
-          ["Temp", sys.weather_temp + "ºC"],
-          ["Sensacion", sys.weather_feels_like + "ºC"],
+          ["Temp", tempText(sys.weather_temp)],
+          ["Sensacion", tempText(sys.weather_feels_like)],
           ["Estado", sys.weather_desc],
           ["Humedad", sys.weather_humidity + "%"],
           ["Viento", sys.weather_wind_kmph + " km/h"],
@@ -897,7 +902,7 @@ def web_ui():
       screenText.textContent = state.screen;
 
       const sys = await api("/system");
-      systemText.textContent = "CPU " + sys.cpu_temp + " / RAM " + Math.round(sys.ram_percent) + "%";
+      systemText.textContent = "CPU " + tempText(sys.cpu_temp) + " / RAM " + Math.round(sys.ram_percent) + "%";
       renderMirror(state, sys);
       return state;
     }
