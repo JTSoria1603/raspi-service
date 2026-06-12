@@ -11,20 +11,20 @@ def draw_bar(draw, x, y, width, percent, color):
 def render(snapshot):
     image, draw, font = new_canvas()
 
-    draw_header(draw, font, "System", "Raspberry")
+    draw_header(draw, font, "System")
 
-    draw.text((4, 38), f"CPU {snapshot.cpu_percent:.0f}%", font=font, fill="yellow")
-    draw.text((80, 38), snapshot.cpu_temp, font=font, fill="white")
-    draw_bar(draw, 4, 50, 116, snapshot.cpu_percent, "yellow")
+    draw.text((4, 36), f"CPU {snapshot.cpu_percent:.0f}%", font=font, fill="yellow")
+    draw.text((80, 36), snapshot.cpu_temp, font=font, fill="white")
+    draw_bar(draw, 4, 48, 116, snapshot.cpu_percent, "yellow")
 
-    draw.text((4, 60), f"RAM {snapshot.ram_percent:.0f}%", font=font, fill="cyan")
-    draw_bar(draw, 4, 72, 116, snapshot.ram_percent, "cyan")
+    draw.text((4, 58), f"RAM {snapshot.ram_percent:.0f}%", font=font, fill="cyan")
+    draw_bar(draw, 4, 70, 116, snapshot.ram_percent, "cyan")
 
-    draw.text((4, 82), f"DSK {snapshot.disk_percent:.0f}%", font=font, fill="green")
-    draw_bar(draw, 4, 94, 116, snapshot.disk_percent, "green")
+    draw.text((4, 80), f"DSK {snapshot.disk_percent:.0f}%", font=font, fill="green")
+    draw_bar(draw, 4, 92, 116, snapshot.disk_percent, "green")
 
     draw.text((4, 101), f"UP {snapshot.uptime}", font=font, fill="white")
-    draw.text((72, 101), f"L {snapshot.load_avg}", font=font, fill="white")
+    draw.text((68, 101), f"L {snapshot.load_avg}", font=font, fill="white")
 
     draw_footer(draw, font, snapshot)
     return image
