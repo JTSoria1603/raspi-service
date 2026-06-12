@@ -62,6 +62,13 @@ def draw_header(draw, font, title, subtitle=None):
     draw.line((0, 31, DISPLAY_WIDTH, 31), fill="blue")
 
 
+def draw_compact_header(draw, font, title):
+    now = datetime.now().strftime("%H:%M")
+    draw.text((4, 4), title, font=font, fill="white")
+    draw.text((92, 4), now, font=font, fill="white")
+    draw.line((0, 21, DISPLAY_WIDTH, 21), fill="blue")
+
+
 def draw_footer(draw, font, snapshot):
     draw.line((0, 110, DISPLAY_WIDTH, 110), fill="blue")
 
