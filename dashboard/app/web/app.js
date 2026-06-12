@@ -60,7 +60,7 @@
 
             <div class="art-stack">
               <img class="berry" src="/logo.png" alt="">
-              <div class="cloud" aria-hidden="true"><span></span><span></span></div>
+              <div class="home-weather-art">${renderWeatherIcon(sys)}</div>
             </div>
           </div>
 

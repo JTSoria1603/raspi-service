@@ -94,50 +94,18 @@
       filter: drop-shadow(0 0 10px rgba(255, 45, 105, 0.5));
     }
 
-    .cloud {
-      width: 42%;
-      min-width: 108px;
-      height: 22%;
-      min-height: 46px;
-      position: relative;
-      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+    .home-weather-art {
+      width: 50%;
+      min-width: 112px;
+      display: grid;
+      place-items: center;
     }
 
-    .cloud::before,
-    .cloud::after,
-    .cloud span {
-      content: "";
-      position: absolute;
-      background: #fff;
-      border-radius: 999px;
-    }
-
-    .cloud::before {
-      left: 4%;
-      right: 5%;
-      bottom: 8%;
-      height: 42%;
-    }
-
-    .cloud::after {
-      left: 28%;
-      top: 6%;
-      width: 40%;
-      height: 68%;
-    }
-
-    .cloud span:first-child {
-      left: 10%;
-      top: 28%;
-      width: 38%;
-      height: 52%;
-    }
-
-    .cloud span:last-child {
-      right: 10%;
-      top: 34%;
-      width: 32%;
-      height: 46%;
+    .home-weather-art .weather-api-icon,
+    .home-weather-art .weather-icon {
+      width: 100%;
+      height: auto;
+      min-height: 56px;
     }
 
     .screen-foot {
