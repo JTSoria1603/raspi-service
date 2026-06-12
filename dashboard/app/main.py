@@ -2,7 +2,7 @@ import asyncio
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, StreamingResponse
 
@@ -28,6 +28,7 @@ from app.models import (
     PublicConfigResponse,
     SystemSnapshotResponse,
 )
+from app.security import require_api_token
 from app.state import DashboardController
 from app.weather_icons import weather_icon_bytes
 
@@ -71,17 +72,26 @@ app = FastAPI(title="TFT Dashboard API", lifespan=lifespan)
 app.mount("/web", StaticFiles(directory=WEB_DIR), name="web")
 
 
+@app.middleware("http")
+async def security_headers(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "same-origin"
+    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    return response
+
+
 @app.get("/health", response_model=HealthResponse)
 def health():
     return {"ok": True}
 
 
-@app.get("/debug/display", response_model=DashboardStateResponse)
+@app.get("/debug/display", response_model=DashboardStateResponse, dependencies=[Depends(require_api_token)])
 def debug_display():
     return controller.state()
 
 
-@app.get("/debug/snapshot", response_model=DebugSnapshotResponse)
+@app.get("/debug/snapshot", response_model=DebugSnapshotResponse, dependencies=[Depends(require_api_token)])
 def debug_snapshot():
     return controller.debug()
 
@@ -133,7 +143,11 @@ def system():
     return controller.system()
 
 
-@app.post("/screen/{screen_name}", response_model=DashboardStateResponse)
+@app.post(
+    "/screen/{screen_name}",
+    response_model=DashboardStateResponse,
+    dependencies=[Depends(require_api_token)],
+)
 async def set_screen(screen_name: str):
     result = await asyncio.to_thread(controller.set_screen, screen_name)
     if result is None:
@@ -141,17 +155,17 @@ async def set_screen(screen_name: str):
     return result
 
 
-@app.post("/nav/next", response_model=DashboardStateResponse)
+@app.post("/nav/next", response_model=DashboardStateResponse, dependencies=[Depends(require_api_token)])
 async def nav_next():
     return await asyncio.to_thread(controller.next_screen)
 
 
-@app.post("/nav/prev", response_model=DashboardStateResponse)
+@app.post("/nav/prev", response_model=DashboardStateResponse, dependencies=[Depends(require_api_token)])
 async def nav_previous():
     return await asyncio.to_thread(controller.previous_screen)
 
 
-@app.post("/refresh", response_model=DashboardStateResponse)
+@app.post("/refresh", response_model=DashboardStateResponse, dependencies=[Depends(require_api_token)])
 async def refresh():
     return await asyncio.to_thread(controller.refresh)
 

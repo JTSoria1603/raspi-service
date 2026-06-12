@@ -28,6 +28,7 @@ DISPLAY_HEIGHT = get_int_env("DASHBOARD_DISPLAY_HEIGHT", 128)
 REFRESH_SECONDS = get_float_env("DASHBOARD_REFRESH_SECONDS", 3)
 DASHBOARD_HOST = os.getenv("DASHBOARD_HOST", "0.0.0.0")
 DASHBOARD_PORT = get_int_env("DASHBOARD_PORT", 8000)
+DASHBOARD_API_TOKEN = os.getenv("DASHBOARD_API_TOKEN", "")
 
 SCREEN_ORDER = ["home", "network", "system", "weather"]
 
