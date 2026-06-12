@@ -356,7 +356,8 @@ def web_ui():
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: start;
-      padding-top: 0.5%;
+      margin: 0 -3.2%;
+      padding: 0.5% 3.2% 0;
       font-size: clamp(14px, 4.2cqw, 22px);
       font-weight: 800;
     }
@@ -420,8 +421,8 @@ def web_ui():
 
     .compact-foot {
       position: absolute;
-      left: 3.2%;
-      right: 3.2%;
+      left: 0;
+      right: 0;
       bottom: 3.2%;
       height: 13%;
       border-top: 4px solid #001cff;
@@ -429,6 +430,7 @@ def web_ui():
       grid-template-columns: 1fr auto;
       align-items: end;
       gap: 8px;
+      padding: 0 3.2%;
       font-size: clamp(11px, 3.8cqw, 19px);
       font-weight: 800;
       line-height: 1;
@@ -447,10 +449,10 @@ def web_ui():
       left: 5.5%;
       right: 5.5%;
       top: 21%;
-      bottom: 17%;
+      bottom: 19%;
       display: grid;
       grid-template-rows: auto auto 1fr;
-      gap: 4%;
+      gap: 3%;
     }
 
     .weather-place {
@@ -529,31 +531,31 @@ def web_ui():
 
     .weather-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3%;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2%;
       align-self: end;
     }
 
     .weather-tile {
       border: 1px solid #24313f;
       background: #05090d;
-      padding: 5%;
+      padding: 5% 6%;
       min-height: 0;
     }
 
     .weather-tile span {
       display: block;
       color: #00e7ef;
-      font-size: clamp(10px, 3.5cqw, 17px);
+      font-size: clamp(9px, 3cqw, 15px);
       font-weight: 800;
       line-height: 1;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .weather-tile strong {
       display: block;
       color: #fff;
-      font-size: clamp(14px, 5cqw, 25px);
+      font-size: clamp(12px, 4cqw, 21px);
       font-weight: 900;
       line-height: 1;
     }
