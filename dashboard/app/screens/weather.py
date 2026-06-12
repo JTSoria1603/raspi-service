@@ -1,3 +1,4 @@
+from app.config import WEATHER_DISPLAY_NAME
 from app.rendering import (
     draw_compact_header,
     draw_footer,
@@ -11,7 +12,7 @@ def render(snapshot):
     image, draw, font = new_canvas()
 
     draw_compact_header(draw, font, "Clima")
-    draw.text((4, 27), "Concepcion", font=font, fill="cyan")
+    draw.text((4, 27), WEATHER_DISPLAY_NAME[:20], font=font, fill="cyan")
 
     draw_temperature(draw, 4, 43, snapshot.weather_temp, font, "cyan")
     draw_temperature(draw, 50, 43, f"ST:{snapshot.weather_feels_like}", font, "white")

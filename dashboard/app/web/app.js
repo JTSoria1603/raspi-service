@@ -1,6 +1,9 @@
     const screens = document.getElementById("screens");
     const statusText = document.getElementById("status");
     const dot = document.getElementById("dot");
+    let publicConfig = {
+      weather_display_name: "Concepcion"
+    };
 
     function escapeText(value) {
       return String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -142,7 +145,7 @@
           </div>
 
           <div class="weather-body">
-            <div class="weather-place">Concepcion</div>
+            <div class="weather-place">${escapeText(publicConfig.weather_display_name)}</div>
             <div class="weather-main">
               <div>
                 <div class="weather-temp">${escapeText(tempText(sys.weather_temp))}</div>
@@ -282,6 +285,16 @@
       return state;
     }
 
+    async function loadConfig() {
+      try {
+        publicConfig = await api("/config");
+      } catch (error) {
+        publicConfig = {
+          weather_display_name: "Concepcion"
+        };
+      }
+    }
+
     function renderScreens(state) {
       screens.innerHTML = "";
       state.available_screens.forEach((name) => {
@@ -318,5 +331,5 @@
       }
     }
 
-    tick();
+    loadConfig().then(tick);
     setInterval(tick, 1000);

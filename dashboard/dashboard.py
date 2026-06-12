@@ -1,5 +1,7 @@
 import sys
 
+from app.config import DASHBOARD_HOST, DASHBOARD_PORT
+
 
 def main():
     try:
@@ -12,7 +14,7 @@ def main():
         )
         raise
 
-    uvicorn.run("app.main:app", host="0.0.0.0", port=8000)
+    uvicorn.run("app.main:app", host=DASHBOARD_HOST, port=DASHBOARD_PORT)
 
 
 if __name__ == "__main__":

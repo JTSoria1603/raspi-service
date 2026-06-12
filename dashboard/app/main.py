@@ -5,7 +5,14 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, StreamingResponse
 
-from app.config import LOCAL_LOGO_PATH, RASPI_LOGO_PATH, REFRESH_SECONDS, WEB_DIR, WEB_INDEX_PATH
+from app.config import (
+    LOCAL_LOGO_PATH,
+    RASPI_LOGO_PATH,
+    REFRESH_SECONDS,
+    WEATHER_DISPLAY_NAME,
+    WEB_DIR,
+    WEB_INDEX_PATH,
+)
 from app.state import DashboardController
 
 
@@ -48,6 +55,11 @@ def web_ui():
 @app.get("/state")
 def state():
     return controller.state()
+
+
+@app.get("/config")
+def public_config():
+    return {"weather_display_name": WEATHER_DISPLAY_NAME}
 
 
 @app.get("/logo.png")

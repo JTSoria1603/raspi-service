@@ -3,6 +3,7 @@ import subprocess
 import time
 
 from app.cache import cached
+from app.config import INTERNET_CHECK_HOST, INTERNET_CHECK_PORT
 from app.formatters import format_bytes
 
 try:
@@ -79,7 +80,7 @@ def is_internet_online():
         return _internet_cache
 
     try:
-        with socket.create_connection(("1.1.1.1", 53), timeout=1):
+        with socket.create_connection((INTERNET_CHECK_HOST, INTERNET_CHECK_PORT), timeout=1):
             _internet_cache = True
     except Exception:
         _internet_cache = False

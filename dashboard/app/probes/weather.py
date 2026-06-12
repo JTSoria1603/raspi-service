@@ -1,5 +1,7 @@
 import time
 
+from app.config import WEATHER_LOCATION
+
 try:
     import requests
 except ImportError:
@@ -34,7 +36,7 @@ def get_weather():
 
     try:
         data = requests.get(
-            "https://wttr.in/Concepcion,Tucuman,Argentina?format=j1",
+            f"https://wttr.in/{WEATHER_LOCATION}?format=j1",
             timeout=5,
         ).json()
 
