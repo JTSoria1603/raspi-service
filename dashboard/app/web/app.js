@@ -137,7 +137,6 @@
     function renderWeatherScreen(sys) {
       const tail = sys.tailscale_ip && sys.tailscale_ip !== "No TS" ? sys.tailscale_ip : "No IP";
       const tailOnline = sys.tailscale_online ? "#00ff47" : "#ff3b4f";
-      const iconClass = weatherIconClass(sys.weather_desc);
       return `
         <div class="compact-display">
           <div class="compact-head">
@@ -152,7 +151,7 @@
                 <div class="weather-temp">${escapeText(tempText(sys.weather_temp))}</div>
                 <div class="weather-desc">${escapeText(sys.weather_desc)}</div>
               </div>
-              <div class="weather-icon ${iconClass}" aria-hidden="true"><span></span><span></span><i></i></div>
+              ${renderWeatherIcon(sys)}
             </div>
 
             <div class="weather-grid">
@@ -170,6 +169,15 @@
           </div>
         </div>
       `;
+    }
+
+    function renderWeatherIcon(sys) {
+      if (sys.weather_icon_url) {
+        return `<img class="weather-api-icon" src="${escapeText(sys.weather_icon_url)}" alt="">`;
+      }
+
+      const iconClass = weatherIconClass(sys.weather_desc);
+      return `<div class="weather-icon ${iconClass}" aria-hidden="true"><span></span><span></span><i></i></div>`;
     }
 
     function weatherIconClass(description) {

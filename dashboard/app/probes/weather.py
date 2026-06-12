@@ -18,6 +18,8 @@ UNKNOWN_WEATHER = {
     "temp": "--",
     "feels_like": "--",
     "desc": "unknown",
+    "code": "",
+    "icon_url": "",
     "humidity": "--",
     "wind_kmph": "--",
     "precip_mm": "--",
@@ -43,10 +45,17 @@ def get_weather():
         ).json()
 
         current = data["current_condition"][0]
+        icon_url = ""
+        icon_values = current.get("weatherIconUrl") or []
+        if icon_values:
+            icon_url = icon_values[0].get("value", "") or ""
+
         _weather_cache = {
             "temp": current.get("temp_C", "--"),
             "feels_like": current.get("FeelsLikeC", "--"),
             "desc": current.get("weatherDesc", [{"value": "unknown"}])[0].get("value", "unknown"),
+            "code": current.get("weatherCode", ""),
+            "icon_url": icon_url,
             "humidity": current.get("humidity", "--"),
             "wind_kmph": current.get("windspeedKmph", "--"),
             "precip_mm": current.get("precipMM", "--"),

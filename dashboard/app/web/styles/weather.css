@@ -39,6 +39,14 @@
       filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
     }
 
+    .weather-api-icon {
+      width: clamp(72px, 22cqw, 116px);
+      height: clamp(54px, 17cqw, 88px);
+      object-fit: contain;
+      image-rendering: auto;
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.35));
+    }
+
     .weather-icon::before,
     .weather-icon::after,
     .weather-icon span,

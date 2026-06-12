@@ -40,6 +40,8 @@ class SystemSnapshot:
     weather_temp: str
     weather_feels_like: str
     weather_desc: str
+    weather_code: str
+    weather_icon_url: str
     weather_humidity: str
     weather_wind_kmph: str
     weather_precip_mm: str
@@ -73,6 +75,8 @@ def get_system_snapshot():
         weather_temp=weather["temp"],
         weather_feels_like=weather["feels_like"],
         weather_desc=weather["desc"],
+        weather_code=weather["code"],
+        weather_icon_url=weather["icon_url"],
         weather_humidity=weather["humidity"],
         weather_wind_kmph=weather["wind_kmph"],
         weather_precip_mm=weather["precip_mm"],
