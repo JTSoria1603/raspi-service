@@ -6,23 +6,23 @@ def render(snapshot):
 
     draw_compact_header(draw, font, "Network")
 
-    draw.text((4, 28), "IP:", font=font, fill="green")
-    draw.text((28, 28), snapshot.local_ip, font=font, fill="white")
+    status_color = "green" if snapshot.tailscale_online else "red"
 
-    draw.text((4, 44), "IF:", font=font, fill="yellow")
-    draw.text((28, 44), snapshot.network_interface, font=font, fill="white")
+    draw.text((4, 29), "IP", font=font, fill="green")
+    draw.text((26, 29), snapshot.local_ip, font=font, fill="white")
 
-    status = "online" if snapshot.tailscale_online else "offline"
-    color = "green" if snapshot.tailscale_online else "red"
-    draw.text((74, 44), status, font=font, fill=color)
+    draw.text((4, 47), "TS", font=font, fill="cyan")
+    draw.text((26, 47), snapshot.tailscale_ip, font=font, fill="white")
+    draw.ellipse((116, 47, 124, 55), fill=status_color)
 
-    draw.text((4, 62), "TS:", font=font, fill="cyan")
-    draw.text((28, 62), snapshot.tailscale_ip, font=font, fill="white")
+    draw.line((4, 65, 124, 65), fill="blue")
 
-    draw.text((4, 82), f"RX:{snapshot.network_rx}", font=font, fill="white")
-    draw.text((68, 82), f"TX:{snapshot.network_tx}", font=font, fill="white")
+    draw.text((4, 72), "IF", font=font, fill="yellow")
+    draw.text((26, 72), snapshot.network_interface, font=font, fill="white")
+    draw.text((70, 72), f"UP:{snapshot.network_up_interfaces}", font=font, fill="green")
 
-    draw.text((4, 98), f"UP:{snapshot.network_up_interfaces}", font=font, fill="green")
+    draw.text((4, 90), f"RX {snapshot.network_rx}", font=font, fill="white")
+    draw.text((68, 90), f"TX {snapshot.network_tx}", font=font, fill="white")
 
     draw_footer(draw, font, snapshot)
     return image
