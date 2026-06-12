@@ -1,4 +1,5 @@
 import threading
+from datetime import datetime
 from io import BytesIO
 
 from PIL import Image
@@ -24,6 +25,8 @@ class DashboardController:
         self.current_screen = SCREEN_ORDER[0]
         self.last_snapshot = None
         self.last_image = None
+        self.last_render_at = None
+        self.render_count = 0
         self.refresh()
 
     @property
@@ -37,6 +40,8 @@ class DashboardController:
                 "available_screens": self.available_screens,
                 "display_enabled": self.display.enabled,
                 "display_error": self.display.error,
+                "last_render_at": self.last_render_at,
+                "render_count": self.render_count,
             }
 
     def system(self):
@@ -76,9 +81,24 @@ class DashboardController:
             image = renderer(snapshot)
             self.last_snapshot = snapshot
             self.last_image = image
+            self.last_render_at = datetime.now().isoformat(timespec="seconds")
+            self.render_count += 1
 
         self.display.show(image)
         return self.state()
+
+    def debug(self):
+        with self._lock:
+            snapshot = self.last_snapshot.to_dict() if self.last_snapshot else None
+            return {
+                "screen": self.current_screen,
+                "available_screens": self.available_screens,
+                "display_enabled": self.display.enabled,
+                "display_error": self.display.error,
+                "last_render_at": self.last_render_at,
+                "render_count": self.render_count,
+                "snapshot": snapshot,
+            }
 
     def preview_png(self, scale=1):
         with self._lock:

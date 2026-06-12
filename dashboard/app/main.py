@@ -1,4 +1,5 @@
 import asyncio
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
@@ -6,13 +7,20 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, StreamingResponse
 
 from app.config import (
+    DASHBOARD_HOST,
+    DASHBOARD_PORT,
     LOCAL_LOGO_PATH,
     RASPI_LOGO_PATH,
     REFRESH_SECONDS,
+    WEATHER_LOCATION,
     WEATHER_DISPLAY_NAME,
     WEB_DIR,
     WEB_INDEX_PATH,
 )
+from app.logging_config import configure_logging
+configure_logging()
+logger = logging.getLogger(__name__)
+
 from app.state import DashboardController
 
 
@@ -27,10 +35,23 @@ async def refresh_loop():
 
 @asynccontextmanager
 async def lifespan(app):
+    logger.info(
+        "Dashboard starting host=%s port=%s refresh=%ss weather=%s",
+        DASHBOARD_HOST,
+        DASHBOARD_PORT,
+        REFRESH_SECONDS,
+        WEATHER_LOCATION,
+    )
+    logger.info(
+        "Display status enabled=%s error=%s",
+        controller.display.enabled,
+        controller.display.error,
+    )
     refresh_task = asyncio.create_task(refresh_loop())
     try:
         yield
     finally:
+        logger.info("Dashboard stopping")
         refresh_task.cancel()
         try:
             await refresh_task
@@ -45,6 +66,24 @@ app.mount("/web", StaticFiles(directory=WEB_DIR), name="web")
 @app.get("/health")
 def health():
     return {"ok": True}
+
+
+@app.get("/debug/display")
+def debug_display():
+    state = controller.state()
+    return {
+        "screen": state["screen"],
+        "available_screens": state["available_screens"],
+        "display_enabled": state["display_enabled"],
+        "display_error": state["display_error"],
+        "last_render_at": state["last_render_at"],
+        "render_count": state["render_count"],
+    }
+
+
+@app.get("/debug/snapshot")
+def debug_snapshot():
+    return controller.debug()
 
 
 @app.get("/")

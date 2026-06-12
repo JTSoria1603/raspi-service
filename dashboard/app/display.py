@@ -1,4 +1,9 @@
+import logging
+
 from app.config import DISPLAY_HEIGHT, DISPLAY_WIDTH
+
+
+logger = logging.getLogger(__name__)
 
 
 class DisplayDriver:
@@ -29,8 +34,10 @@ class DisplayDriver:
                 baudrate=24000000,
             )
             self.enabled = True
+            logger.info("Display enabled: %sx%s", DISPLAY_WIDTH, DISPLAY_HEIGHT)
         except Exception as exc:
             self.error = str(exc)
+            logger.warning("Display disabled: %s", self.error)
 
     def show(self, image):
         if not self.enabled:

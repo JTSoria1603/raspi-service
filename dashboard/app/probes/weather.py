@@ -1,3 +1,4 @@
+import logging
 import time
 
 from app.config import WEATHER_LOCATION
@@ -11,6 +12,7 @@ except ImportError:
 WEATHER_TTL_SECONDS = 600
 _weather_cache = None
 _weather_cache_at = 0
+logger = logging.getLogger(__name__)
 
 UNKNOWN_WEATHER = {
     "temp": "--",
@@ -53,7 +55,8 @@ def get_weather():
         }
         _weather_cache_at = now
         return _weather_cache
-    except Exception:
+    except Exception as exc:
+        logger.warning("Weather probe failed: %s", exc)
         if _weather_cache:
             return _weather_cache
         return UNKNOWN_WEATHER

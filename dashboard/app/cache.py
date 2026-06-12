@@ -1,7 +1,9 @@
 import time
+import logging
 
 
 _ttl_cache = {}
+logger = logging.getLogger(__name__)
 
 
 def cached(key, ttl_seconds, fallback, loader):
@@ -12,7 +14,8 @@ def cached(key, ttl_seconds, fallback, loader):
 
     try:
         value = loader()
-    except Exception:
+    except Exception as exc:
+        logger.warning("Probe %s failed: %s", key, exc)
         value = fallback
 
     _ttl_cache[key] = now, value
