@@ -21,6 +21,13 @@ _weather_cache_at = 0
 INTERNET_TTL_SECONDS = 5
 _internet_cache = None
 _internet_cache_at = 0
+LOCAL_IP_TTL_SECONDS = 10
+NETWORK_TTL_SECONDS = 3
+TAILSCALE_TTL_SECONDS = 10
+DISK_TTL_SECONDS = 5
+LOAD_TTL_SECONDS = 3
+PROCESS_TTL_SECONDS = 5
+_ttl_cache = {}
 
 UNKNOWN_WEATHER = {
     "temp": "--",
@@ -32,6 +39,21 @@ UNKNOWN_WEATHER = {
     "pressure_mb": "--",
     "observed_at": "--",
 }
+
+
+def cached(key, ttl_seconds, fallback, loader):
+    now = time.monotonic()
+    cached_at, value = _ttl_cache.get(key, (0, None))
+    if value is not None and now - cached_at < ttl_seconds:
+        return value
+
+    try:
+        value = loader()
+    except Exception:
+        value = fallback
+
+    _ttl_cache[key] = now, value
+    return value
 
 
 @dataclass(frozen=True)
@@ -65,18 +87,18 @@ class SystemSnapshot:
 
 
 def get_ip():
-    try:
+    def load():
         ip = subprocess.check_output("hostname -I", shell=True).decode().strip()
         return ip.split()[0]
-    except Exception:
-        return "No IP"
+
+    return cached("local_ip", LOCAL_IP_TTL_SECONDS, "No IP", load)
 
 
 def get_network_interface():
     if psutil is None:
         return "--"
 
-    try:
+    def load():
         stats = psutil.net_if_stats()
         addrs = psutil.net_if_addrs()
         for name, stat in stats.items():
@@ -86,10 +108,10 @@ def get_network_interface():
             for addr in addrs.get(name, []):
                 if addr.family == socket.AF_INET and not addr.address.startswith("127."):
                     return name
-    except Exception:
+
         return "--"
 
-    return "--"
+    return cached("network_interface", NETWORK_TTL_SECONDS, "--", load)
 
 
 def format_bytes(value):
@@ -107,25 +129,25 @@ def get_network_totals():
     if psutil is None:
         return "--", "--"
 
-    try:
+    def load():
         counters = psutil.net_io_counters()
         return format_bytes(counters.bytes_recv), format_bytes(counters.bytes_sent)
-    except Exception:
-        return "--", "--"
+
+    return cached("network_totals", NETWORK_TTL_SECONDS, ("--", "--"), load)
 
 
 def get_up_interface_count():
     if psutil is None:
         return 0
 
-    try:
+    def load():
         return sum(
             1
             for name, stat in psutil.net_if_stats().items()
             if name != "lo" and stat.isup
         )
-    except Exception:
-        return 0
+
+    return cached("up_interface_count", NETWORK_TTL_SECONDS, 0, load)
 
 
 def is_internet_online():
@@ -146,19 +168,19 @@ def is_internet_online():
 
 
 def get_tailscale_ip():
-    try:
+    def load():
         ip = subprocess.check_output(
             ["tailscale", "ip", "-4"],
             stderr=subprocess.DEVNULL,
         ).decode().strip()
 
         return ip or "No TS"
-    except Exception:
-        return "No TS"
+
+    return cached("tailscale_ip", TAILSCALE_TTL_SECONDS, "No TS", load)
 
 
 def is_tailscale_online():
-    try:
+    def load():
         result = subprocess.run(
             ["tailscale", "status"],
             stdout=subprocess.DEVNULL,
@@ -166,8 +188,8 @@ def is_tailscale_online():
             timeout=2,
         )
         return result.returncode == 0
-    except Exception:
-        return False
+
+    return cached("tailscale_online", TAILSCALE_TTL_SECONDS, False, load)
 
 
 def get_cpu_temp():
@@ -203,10 +225,10 @@ def get_disk_percent():
     if psutil is None:
         return 0.0
 
-    try:
+    def load():
         return float(psutil.disk_usage("/").percent)
-    except Exception:
-        return 0.0
+
+    return cached("disk_percent", DISK_TTL_SECONDS, 0.0, load)
 
 
 def format_uptime(seconds):
@@ -235,21 +257,21 @@ def get_uptime():
 
 
 def get_load_avg():
-    try:
+    def load():
         load1, load5, _load15 = psutil.getloadavg() if psutil is not None else (0, 0, 0)
         return f"{load1:.2f}/{load5:.2f}"
-    except Exception:
-        return "--"
+
+    return cached("load_avg", LOAD_TTL_SECONDS, "--", load)
 
 
 def get_process_count():
     if psutil is None:
         return 0
 
-    try:
+    def load():
         return len(psutil.pids())
-    except Exception:
-        return 0
+
+    return cached("process_count", PROCESS_TTL_SECONDS, 0, load)
 
 
 def get_weather():
