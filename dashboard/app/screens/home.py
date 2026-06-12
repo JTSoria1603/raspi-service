@@ -3,8 +3,8 @@ from app.rendering import (
     draw_header,
     draw_home_footer,
     draw_temperature,
-    draw_weather_icon,
     new_canvas,
+    paste_weather_icon,
 )
 
 
@@ -20,7 +20,7 @@ def render(snapshot):
     draw.text((4, 74), f"RAM:{snapshot.ram_percent:.0f}%", font=font, fill="yellow")
 
     draw_temperature(draw, 4, 94, f"Clima:{snapshot.weather_temp}", font, "cyan")
-    draw_weather_icon(draw, snapshot.weather_desc, x=73, y=91)
+    paste_weather_icon(image, draw, snapshot, x=73, y=91, size=(26, 24))
 
     image.paste(LOGO, (86, 45), LOGO)
     draw_home_footer(draw, font, snapshot)

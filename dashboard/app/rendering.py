@@ -1,9 +1,15 @@
+import logging
+from io import BytesIO
 from datetime import datetime
+from urllib.request import urlopen
 
 from PIL import Image, ImageDraw, ImageFont
 
 from app.config import DISPLAY_HEIGHT, DISPLAY_WIDTH, LOCAL_LOGO_PATH, RASPI_LOGO_PATH
 from app.formatters import strip_temperature_unit
+
+logger = logging.getLogger(__name__)
+_weather_icon_cache = {}
 
 
 def load_logo():
@@ -62,6 +68,35 @@ def draw_weather_icon(draw, weather_text, x, y):
         draw.ellipse((x, y + 5, x + 10, y + 14), fill="white")
         draw.ellipse((x + 6, y + 1, x + 18, y + 14), fill="white")
         draw.ellipse((x + 14, y + 5, x + 25, y + 14), fill="white")
+
+
+def load_weather_icon(url, size):
+    if not url:
+        return None
+
+    cache_key = (url, size)
+    if cache_key in _weather_icon_cache:
+        return _weather_icon_cache[cache_key]
+
+    try:
+        with urlopen(url, timeout=2) as response:
+            icon = Image.open(BytesIO(response.read())).convert("RGBA")
+        icon.thumbnail(size, Image.Resampling.LANCZOS)
+        _weather_icon_cache[cache_key] = icon
+        return icon
+    except Exception as exc:
+        logger.warning("Weather icon load failed: %s", exc)
+        _weather_icon_cache[cache_key] = None
+        return None
+
+
+def paste_weather_icon(image, draw, snapshot, x, y, size=(26, 26)):
+    icon = load_weather_icon(snapshot.weather_icon_url, size)
+    if icon:
+        image.paste(icon, (x, y), icon)
+        return
+
+    draw_weather_icon(draw, snapshot.weather_desc, x, y)
 
 
 def draw_header(draw, font, title, subtitle=None):
