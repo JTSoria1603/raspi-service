@@ -20,6 +20,7 @@ env/
 dashboard/.env
 dashboard/.env.*
 !dashboard/.env.example
+dashboard/dashboard_state.json
 
 # Logs/runtime
 *.log

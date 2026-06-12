@@ -8,6 +8,7 @@ from PIL import Image
 
 from app.config import SCREEN_ORDER
 from app.display import DisplayDriver
+from app.preferences import load_preferences, normalize_theme, save_preferences
 from app.screens import home, network, system, weather
 from app.snapshot import get_system_snapshot
 
@@ -28,6 +29,7 @@ class DashboardController:
         self._lock = threading.Lock()
         self._refresh_lock = threading.Lock()
         self.display = DisplayDriver()
+        self.preferences = load_preferences()
         self.current_screen = SCREEN_ORDER[0]
         self.last_snapshot = None
         self.last_image = None
@@ -48,6 +50,7 @@ class DashboardController:
                 "display_error": self.display.error,
                 "last_render_at": self.last_render_at,
                 "render_count": self.render_count,
+                "theme": self.preferences["theme"],
             }
 
     def system(self):
@@ -76,6 +79,14 @@ class DashboardController:
         with self._lock:
             index = SCREEN_ORDER.index(self.current_screen)
             self.current_screen = SCREEN_ORDER[(index - 1) % len(SCREEN_ORDER)]
+
+        return self.refresh()
+
+    def set_theme(self, theme):
+        theme = normalize_theme(theme)
+        with self._lock:
+            self.preferences["theme"] = theme
+            save_preferences(self.preferences)
 
         return self.refresh()
 
@@ -109,6 +120,7 @@ class DashboardController:
                 "display_error": self.display.error,
                 "last_render_at": self.last_render_at,
                 "render_count": self.render_count,
+                "theme": self.preferences["theme"],
                 "snapshot": snapshot,
             }
 

@@ -5,6 +5,10 @@ const screens = document.getElementById("screens");
 const statusText = document.getElementById("status");
 const dot = document.getElementById("dot");
 const preview = document.getElementById("preview");
+const themeButtons = {
+  dark: document.getElementById("theme-dark"),
+  light: document.getElementById("theme-light")
+};
 
 let publicConfig = {
   weather_display_name: "Concepcion",
@@ -14,6 +18,7 @@ let publicConfig = {
 async function loadState() {
   const state = await api("/state");
   renderScreens(state);
+  applyTheme(state.theme);
   dot.classList.toggle("on", state.display_enabled);
   statusText.textContent = state.display_enabled ? "display on" : "mirror";
 
@@ -49,6 +54,19 @@ async function refresh() {
   await loadState();
 }
 
+async function setTheme(theme) {
+  await api("/theme/" + theme, { method: "POST" });
+  await loadState();
+}
+
+function applyTheme(theme) {
+  const currentTheme = theme === "light" ? "light" : "dark";
+  document.documentElement.dataset.theme = currentTheme;
+  Object.entries(themeButtons).forEach(([name, button]) => {
+    button.classList.toggle("active", name === currentTheme);
+  });
+}
+
 async function tick() {
   try {
     await loadState();
@@ -67,5 +85,6 @@ async function start() {
 
 window.nav = nav;
 window.refresh = refresh;
+window.setTheme = setTheme;
 
 start();

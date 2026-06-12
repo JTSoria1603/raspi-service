@@ -19,6 +19,7 @@ class DashboardStateResponse(BaseModel):
     display_error: Optional[str]
     last_render_at: Optional[str]
     render_count: int
+    theme: str
 
 
 class SystemSnapshotResponse(BaseModel):

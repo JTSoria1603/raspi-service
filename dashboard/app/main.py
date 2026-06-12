@@ -170,6 +170,13 @@ async def refresh():
     return await asyncio.to_thread(controller.refresh)
 
 
+@app.post("/theme/{theme}", response_model=DashboardStateResponse, dependencies=[Depends(require_api_token)])
+async def set_theme(theme: str):
+    if theme not in {"dark", "light"}:
+        raise HTTPException(status_code=400, detail="Theme must be dark or light")
+    return await asyncio.to_thread(controller.set_theme, theme)
+
+
 @app.get("/preview.png")
 async def preview_png():
     preview = await asyncio.to_thread(controller.preview_png)

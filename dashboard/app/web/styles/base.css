@@ -1,6 +1,9 @@
     :root {
       color-scheme: dark;
       --bg: #080a0d;
+      --bg-glow: #17202a;
+      --display-wrap-bg: #050607;
+      --display-border: #1f2933;
       --panel: #11161c;
       --panel-2: #171d24;
       --line: #2b3541;
@@ -12,6 +15,23 @@
       --red: #ff5a66;
     }
 
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #eef3f8;
+      --bg-glow: #ffffff;
+      --display-wrap-bg: #ffffff;
+      --display-border: #c9d4df;
+      --panel: #ffffff;
+      --panel-2: #f3f7fb;
+      --line: #c5d1dd;
+      --text: #14202b;
+      --muted: #526475;
+      --cyan: #18bfe8;
+      --green: #00c853;
+      --amber: #d6b900;
+      --red: #e64555;
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -19,7 +39,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 0%, #17202a 0, var(--bg) 42rem);
+      background: radial-gradient(circle at 50% 0%, var(--bg-glow) 0, var(--bg) 42rem);
       color: var(--text);
       font-family: "Trebuchet MS", "Segoe UI", Arial, Helvetica, sans-serif;
       display: grid;

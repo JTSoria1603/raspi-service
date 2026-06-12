@@ -22,6 +22,7 @@ Dashboard para una pantalla TFT en Raspberry Pi, con una API FastAPI y una web e
 - Iconos de clima desde `wttr.in`, procesados para quitar fondo.
 - Fallbacks si no hay internet, Tailscale o display fisico.
 - Seguridad opcional con token Bearer.
+- Modo oscuro/claro persistente.
 
 ## Estructura
 
@@ -101,6 +102,7 @@ DASHBOARD_PORT=8000
 DASHBOARD_REFRESH_SECONDS=3
 DASHBOARD_LOG_LEVEL=INFO
 DASHBOARD_API_TOKEN=
+DASHBOARD_STATE_PATH=dashboard_state.json
 
 DASHBOARD_DISPLAY_WIDTH=128
 DASHBOARD_DISPLAY_HEIGHT=128
@@ -153,6 +155,7 @@ POST /screen/{name}     Cambiar pantalla
 POST /nav/next          Siguiente pantalla
 POST /nav/prev          Pantalla anterior
 POST /refresh           Refresco manual
+POST /theme/{theme}     Cambiar tema: dark o light
 ```
 
 ## Desarrollo web

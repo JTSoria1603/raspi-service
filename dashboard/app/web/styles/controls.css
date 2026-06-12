@@ -21,6 +21,12 @@
       gap: 8px;
     }
 
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
     button {
       min-height: 42px;
       border: 1px solid var(--line);

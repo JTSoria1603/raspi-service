@@ -40,6 +40,7 @@ RASPI_LOGO_PATH = get_path_env(
 )
 WEB_DIR = Path(__file__).resolve().parent / "web"
 WEB_INDEX_PATH = WEB_DIR / "index.html"
+DASHBOARD_STATE_PATH = get_path_env("DASHBOARD_STATE_PATH", PROJECT_ROOT / "dashboard_state.json")
 
 WEATHER_LOCATION = os.getenv("DASHBOARD_WEATHER_LOCATION", "Concepcion,Tucuman,Argentina")
 WEATHER_DISPLAY_NAME = os.getenv("DASHBOARD_WEATHER_DISPLAY_NAME", "Concepcion")

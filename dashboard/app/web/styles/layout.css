@@ -6,7 +6,7 @@
     }
 
     .display-wrap {
-      background: #050607;
+      background: var(--display-wrap-bg);
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: clamp(14px, 3vw, 24px);
@@ -19,7 +19,7 @@
       aspect-ratio: 1;
       margin: 0 auto;
       background: #000;
-      border: 1px solid #1f2933;
+      border: 1px solid var(--display-border);
       position: relative;
       overflow: hidden;
       font-family: "Trebuchet MS", "Segoe UI", Arial, Helvetica, sans-serif;
