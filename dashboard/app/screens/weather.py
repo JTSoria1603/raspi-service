@@ -1,4 +1,10 @@
-from app.rendering import draw_compact_header, draw_footer, draw_weather_icon, new_canvas
+from app.rendering import (
+    draw_compact_header,
+    draw_footer,
+    draw_temperature,
+    draw_weather_icon,
+    new_canvas,
+)
 
 
 def render(snapshot):
@@ -7,8 +13,8 @@ def render(snapshot):
     draw_compact_header(draw, font, "Clima")
     draw.text((4, 27), "Concepcion", font=font, fill="cyan")
 
-    draw.text((4, 43), f"{snapshot.weather_temp}ºC", font=font, fill="cyan")
-    draw.text((50, 43), f"ST:{snapshot.weather_feels_like}ºC", font=font, fill="white")
+    draw_temperature(draw, 4, 43, snapshot.weather_temp, font, "cyan")
+    draw_temperature(draw, 50, 43, f"ST:{snapshot.weather_feels_like}", font, "white")
     draw_weather_icon(draw, snapshot.weather_desc, x=94, y=38)
 
     draw.text((4, 62), snapshot.weather_desc[:20], font=font, fill="white")

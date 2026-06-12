@@ -1,4 +1,11 @@
-from app.rendering import LOGO, draw_footer, draw_header, draw_weather_icon, new_canvas
+from app.rendering import (
+    LOGO,
+    draw_footer,
+    draw_header,
+    draw_temperature,
+    draw_weather_icon,
+    new_canvas,
+)
 
 
 def render(snapshot):
@@ -12,7 +19,7 @@ def render(snapshot):
     draw.text((4, 58), f"CPU:{snapshot.cpu_temp}", font=font, fill="yellow")
     draw.text((4, 74), f"RAM:{snapshot.ram_percent:.0f}%", font=font, fill="yellow")
 
-    draw.text((4, 94), f"Clima:{snapshot.weather_temp}ºC", font=font, fill="cyan")
+    draw_temperature(draw, 4, 94, f"Clima:{snapshot.weather_temp}", font, "cyan")
     draw_weather_icon(draw, snapshot.weather_desc, x=73, y=91)
 
     image.paste(LOGO, (86, 45), LOGO)

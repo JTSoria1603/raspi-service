@@ -31,6 +31,16 @@ def new_canvas():
     return image, draw, font
 
 
+def draw_temperature(draw, x, y, value, font, fill):
+    text = str(value)
+    draw.text((x, y), text, font=font, fill=fill)
+    bbox = draw.textbbox((x, y), text, font=font)
+    degree_x = bbox[2] + 2
+    degree_y = y + 1
+    draw.ellipse((degree_x, degree_y, degree_x + 3, degree_y + 3), outline=fill)
+    draw.text((degree_x + 5, y), "C", font=font, fill=fill)
+
+
 def draw_weather_icon(draw, weather_text, x, y):
     weather_text = weather_text.lower()
 
