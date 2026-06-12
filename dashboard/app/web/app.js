@@ -137,6 +137,7 @@
     function renderWeatherScreen(sys) {
       const tail = sys.tailscale_ip && sys.tailscale_ip !== "No TS" ? sys.tailscale_ip : "No IP";
       const tailOnline = sys.tailscale_online ? "#00ff47" : "#ff3b4f";
+      const iconClass = weatherIconClass(sys.weather_desc);
       return `
         <div class="compact-display">
           <div class="compact-head">
@@ -151,7 +152,7 @@
                 <div class="weather-temp">${escapeText(tempText(sys.weather_temp))}</div>
                 <div class="weather-desc">${escapeText(sys.weather_desc)}</div>
               </div>
-              <div class="weather-icon" aria-hidden="true"><span></span><span></span></div>
+              <div class="weather-icon ${iconClass}" aria-hidden="true"><span></span><span></span><i></i></div>
             </div>
 
             <div class="weather-grid">
@@ -169,6 +170,20 @@
           </div>
         </div>
       `;
+    }
+
+    function weatherIconClass(description) {
+      const text = String(description ?? "").toLowerCase();
+      if (text.includes("thunder") || text.includes("storm")) {
+        return "thunder";
+      }
+      if (text.includes("rain") || text.includes("drizzle") || text.includes("shower")) {
+        return "rain";
+      }
+      if (text.includes("sun") || text.includes("clear")) {
+        return "sun";
+      }
+      return "cloudy";
     }
 
     function renderNetworkScreen(sys) {
