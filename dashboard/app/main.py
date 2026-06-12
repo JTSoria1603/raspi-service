@@ -560,6 +560,66 @@ def web_ui():
       line-height: 1;
     }
 
+    .network-body {
+      position: absolute;
+      left: 5.5%;
+      right: 5.5%;
+      top: 22%;
+      bottom: 17%;
+      display: grid;
+      gap: 4%;
+      align-content: start;
+    }
+
+    .network-primary {
+      display: grid;
+      gap: 2%;
+    }
+
+    .network-primary span,
+    .network-tile span {
+      color: #00ff47;
+      font-size: clamp(11px, 3.5cqw, 18px);
+      font-weight: 850;
+      line-height: 1;
+    }
+
+    .network-primary strong {
+      display: block;
+      color: #fff;
+      font-size: clamp(22px, 7.5cqw, 38px);
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+    }
+
+    .network-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3%;
+    }
+
+    .network-tile {
+      border: 1px solid #24313f;
+      background: #05090d;
+      padding: 5%;
+      min-height: 0;
+    }
+
+    .network-tile strong {
+      display: block;
+      color: #fff;
+      font-size: clamp(14px, 4.5cqw, 23px);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-top: 4px;
+      word-break: break-word;
+    }
+
+    .network-status {
+      color: #00ff47;
+    }
+
     .controls {
       display: grid;
       gap: 12px;
@@ -833,12 +893,51 @@ def web_ui():
       `;
     }
 
+    function renderNetworkScreen(sys) {
+      const tail = sys.tailscale_ip && sys.tailscale_ip !== "No TS" ? sys.tailscale_ip : "No IP";
+      const tailOnline = sys.tailscale_online ? "#00ff47" : "#ff3b4f";
+      const status = sys.tailscale_online ? "online" : "offline";
+      return `
+        <div class="compact-display">
+          <div class="compact-head">
+            <span>Network</span>
+            <span>${nowText()}</span>
+          </div>
+
+          <div class="network-body">
+            <div class="network-primary">
+              <span>IP:</span>
+              <strong>${escapeText(sys.local_ip)}</strong>
+            </div>
+
+            <div class="network-grid">
+              <div class="network-tile"><span>Interface:</span><strong>${escapeText(sys.network_interface)}</strong></div>
+              <div class="network-tile"><span>Status:</span><strong class="network-status" style="color:${tailOnline}">${status}</strong></div>
+              <div class="network-tile"><span>Tailscale:</span><strong>${escapeText(tail)}</strong></div>
+              <div class="network-tile"><span>Links:</span><strong>${escapeText(sys.network_up_interfaces)}</strong></div>
+              <div class="network-tile"><span>RX:</span><strong>${escapeText(sys.network_rx)}</strong></div>
+              <div class="network-tile"><span>TX:</span><strong>${escapeText(sys.network_tx)}</strong></div>
+            </div>
+          </div>
+
+          <div class="compact-foot">
+            <span>TS:${escapeText(tail)}</span>
+            <span class="compact-dot" style="background:${tailOnline}"></span>
+          </div>
+        </div>
+      `;
+    }
+
     function renderDetailScreen(state, sys) {
       const rowsByScreen = {
         network: [
           ["Local IP", sys.local_ip],
+          ["Interface", sys.network_interface],
           ["Tailscale", sys.tailscale_ip],
-          ["Status", sys.tailscale_online ? "online" : "offline"]
+          ["Status", sys.tailscale_online ? "online" : "offline"],
+          ["RX", sys.network_rx],
+          ["TX", sys.network_tx],
+          ["Links", sys.network_up_interfaces]
         ],
         system: [
           ["CPU", Math.round(sys.cpu_percent) + "%"],
@@ -877,6 +976,8 @@ def web_ui():
       const preview = document.getElementById("preview");
       if (state.screen === "home") {
         preview.innerHTML = renderHome(sys);
+      } else if (state.screen === "network") {
+        preview.innerHTML = renderNetworkScreen(sys);
       } else if (state.screen === "system") {
         preview.innerHTML = renderSystemScreen(sys);
       } else if (state.screen === "weather") {

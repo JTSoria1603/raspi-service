@@ -1,3 +1,4 @@
+import socket
 import subprocess
 import time
 from dataclasses import asdict, dataclass
@@ -33,6 +34,10 @@ UNKNOWN_WEATHER = {
 @dataclass(frozen=True)
 class SystemSnapshot:
     local_ip: str
+    network_interface: str
+    network_rx: str
+    network_tx: str
+    network_up_interfaces: int
     tailscale_ip: str
     tailscale_online: bool
     cpu_percent: float
@@ -61,6 +66,62 @@ def get_ip():
         return ip.split()[0]
     except Exception:
         return "No IP"
+
+
+def get_network_interface():
+    if psutil is None:
+        return "--"
+
+    try:
+        stats = psutil.net_if_stats()
+        addrs = psutil.net_if_addrs()
+        for name, stat in stats.items():
+            if name == "lo" or not stat.isup:
+                continue
+
+            for addr in addrs.get(name, []):
+                if addr.family == socket.AF_INET and not addr.address.startswith("127."):
+                    return name
+    except Exception:
+        return "--"
+
+    return "--"
+
+
+def format_bytes(value):
+    units = ["B", "KB", "MB", "GB", "TB"]
+    size = float(value)
+    for unit in units:
+        if size < 1024 or unit == units[-1]:
+            if unit == "B":
+                return f"{size:.0f}{unit}"
+            return f"{size:.1f}{unit}"
+        size /= 1024
+
+
+def get_network_totals():
+    if psutil is None:
+        return "--", "--"
+
+    try:
+        counters = psutil.net_io_counters()
+        return format_bytes(counters.bytes_recv), format_bytes(counters.bytes_sent)
+    except Exception:
+        return "--", "--"
+
+
+def get_up_interface_count():
+    if psutil is None:
+        return 0
+
+    try:
+        return sum(
+            1
+            for name, stat in psutil.net_if_stats().items()
+            if name != "lo" and stat.isup
+        )
+    except Exception:
+        return 0
 
 
 def get_tailscale_ip():
@@ -207,9 +268,14 @@ def get_weather():
 
 def get_system_snapshot():
     weather = get_weather()
+    network_rx, network_tx = get_network_totals()
 
     return SystemSnapshot(
         local_ip=get_ip(),
+        network_interface=get_network_interface(),
+        network_rx=network_rx,
+        network_tx=network_tx,
+        network_up_interfaces=get_up_interface_count(),
         tailscale_ip=get_tailscale_ip(),
         tailscale_online=is_tailscale_online(),
         cpu_percent=get_cpu_percent(),
