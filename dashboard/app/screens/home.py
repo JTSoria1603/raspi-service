@@ -12,7 +12,7 @@ def render(snapshot):
     draw.text((4, 58), f"CPU:{snapshot.cpu_temp}", font=font, fill="yellow")
     draw.text((4, 74), f"RAM:{snapshot.ram_percent:.0f}%", font=font, fill="yellow")
 
-    draw.text((4, 94), f"Clima:{snapshot.weather_temp}C", font=font, fill="cyan")
+    draw.text((4, 94), f"Clima:{snapshot.weather_temp}ºC", font=font, fill="cyan")
     draw_weather_icon(draw, snapshot.weather_desc, x=73, y=91)
 
     image.paste(LOGO, (86, 45), LOGO)

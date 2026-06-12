@@ -720,7 +720,7 @@ def web_ui():
                 <span class="label">RAM:${Math.round(sys.ram_percent)}%</span>
               </div>
               <div class="readout compact" style="--readout-color:#00e7ef">
-                <span class="label">Clima:${escapeText(sys.weather_temp)}C</span>
+                <span class="label">Clima:${escapeText(sys.weather_temp)}ºC</span>
               </div>
             </div>
 
@@ -805,14 +805,14 @@ def web_ui():
             <div class="weather-place">Concepcion</div>
             <div class="weather-main">
               <div>
-                <div class="weather-temp">${escapeText(sys.weather_temp)}C</div>
+                <div class="weather-temp">${escapeText(sys.weather_temp)}ºC</div>
                 <div class="weather-desc">${escapeText(sys.weather_desc)}</div>
               </div>
               <div class="weather-icon" aria-hidden="true"><span></span><span></span></div>
             </div>
 
             <div class="weather-grid">
-              <div class="weather-tile"><span>Sensacion:</span><strong>${escapeText(sys.weather_feels_like)}C</strong></div>
+              <div class="weather-tile"><span>Sensacion:</span><strong>${escapeText(sys.weather_feels_like)}ºC</strong></div>
               <div class="weather-tile"><span>Humedad:</span><strong>${escapeText(sys.weather_humidity)}%</strong></div>
               <div class="weather-tile"><span>Viento:</span><strong>${escapeText(sys.weather_wind_kmph)} km/h</strong></div>
               <div class="weather-tile"><span>Lluvia:</span><strong>${escapeText(sys.weather_precip_mm)} mm</strong></div>
@@ -845,8 +845,8 @@ def web_ui():
           ["Procesos", sys.process_count]
         ],
         weather: [
-          ["Temp", sys.weather_temp + "C"],
-          ["Sensacion", sys.weather_feels_like + "C"],
+          ["Temp", sys.weather_temp + "ºC"],
+          ["Sensacion", sys.weather_feels_like + "ºC"],
           ["Estado", sys.weather_desc],
           ["Humedad", sys.weather_humidity + "%"],
           ["Viento", sys.weather_wind_kmph + " km/h"],
