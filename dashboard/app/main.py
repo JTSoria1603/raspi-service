@@ -71,14 +71,14 @@ def web_ui():
       font-family: "Trebuchet MS", "Segoe UI", Arial, Helvetica, sans-serif;
       display: grid;
       place-items: center;
-      padding: 24px;
+      padding: clamp(14px, 3vw, 32px);
       letter-spacing: 0;
     }
 
     main {
-      width: min(100%, 760px);
+      width: min(100%, 980px);
       display: grid;
-      gap: 18px;
+      gap: clamp(12px, 2vw, 18px);
     }
 
     .topbar {
@@ -118,8 +118,8 @@ def web_ui():
 
     .stage {
       display: grid;
-      grid-template-columns: minmax(260px, 1fr) 220px;
-      gap: 18px;
+      grid-template-columns: minmax(320px, 1fr) minmax(210px, 240px);
+      gap: clamp(12px, 2vw, 18px);
       align-items: start;
     }
 
@@ -132,7 +132,8 @@ def web_ui():
     }
 
     .display {
-      width: min(100%, 512px);
+      width: min(100%, 640px, calc(100vh - 190px));
+      min-width: 0;
       aspect-ratio: 1;
       margin: 0 auto;
       background: #000;
@@ -661,6 +662,8 @@ def web_ui():
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 14px;
+      position: sticky;
+      top: 16px;
     }
 
     .screen-grid {
@@ -684,6 +687,7 @@ def web_ui():
       font: inherit;
       font-size: 14px;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     button:hover {
@@ -717,19 +721,140 @@ def web_ui():
       font-weight: 600;
     }
 
-    @media (max-width: 680px) {
-      body {
-        padding: 16px;
-        align-items: start;
-      }
-
-      .topbar {
-        align-items: flex-start;
-        flex-direction: column;
+    @media (max-width: 900px) {
+      main {
+        width: min(100%, 720px);
       }
 
       .stage {
         grid-template-columns: 1fr;
+      }
+
+      .display {
+        width: min(100%, 620px, calc(100vh - 270px));
+      }
+
+      .controls {
+        position: static;
+        grid-template-columns: 1fr;
+      }
+
+      .screen-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 12px;
+        align-items: start;
+      }
+
+      .topbar {
+        align-items: center;
+        flex-direction: row;
+      }
+
+      h1 {
+        font-size: 19px;
+      }
+
+      .status {
+        font-size: 13px;
+      }
+
+      .stage {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .display-wrap {
+        padding: 10px;
+      }
+
+      .display {
+        width: min(100%, calc(100vh - 245px));
+      }
+
+      .controls {
+        padding: 10px;
+        gap: 10px;
+      }
+
+      .screen-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      button {
+        min-height: 48px;
+        font-size: 15px;
+      }
+
+      .metric {
+        grid-template-columns: auto 1fr;
+        align-items: baseline;
+        gap: 10px;
+        padding-top: 10px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 8px;
+      }
+
+      main {
+        gap: 10px;
+      }
+
+      .topbar {
+        gap: 10px;
+      }
+
+      h1 {
+        font-size: 17px;
+      }
+
+      .status {
+        font-size: 12px;
+      }
+
+      .display-wrap {
+        padding: 8px;
+      }
+
+      .display {
+        width: min(100%, calc(100vh - 260px));
+      }
+
+      .controls {
+        border-radius: 6px;
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 620px) {
+      body {
+        place-items: start center;
+      }
+
+      main {
+        width: min(100%, 900px);
+      }
+
+      .stage {
+        grid-template-columns: minmax(280px, 1fr) minmax(200px, 230px);
+      }
+
+      .display {
+        width: min(100%, calc(100vh - 120px));
+      }
+
+      button {
+        min-height: 38px;
       }
     }
   </style>
