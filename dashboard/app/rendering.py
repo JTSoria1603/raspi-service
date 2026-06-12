@@ -3,6 +3,7 @@ from datetime import datetime
 from PIL import Image, ImageDraw, ImageFont
 
 from app.config import DISPLAY_HEIGHT, DISPLAY_WIDTH, LOCAL_LOGO_PATH, RASPI_LOGO_PATH
+from app.formatters import strip_temperature_unit
 
 
 def load_logo():
@@ -32,12 +33,7 @@ def new_canvas():
 
 
 def draw_temperature(draw, x, y, value, font, fill):
-    text = str(value).strip()
-    for suffix in ("\u00baC", "\u00b0C", "C"):
-        if text.endswith(suffix):
-            text = text[: -len(suffix)]
-            break
-
+    text = strip_temperature_unit(value)
     draw.text((x, y), text, font=font, fill=fill)
     bbox = draw.textbbox((x, y), text, font=font)
     degree_x = bbox[2] + 2

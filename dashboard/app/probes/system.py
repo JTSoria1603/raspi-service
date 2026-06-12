@@ -2,6 +2,7 @@ import time
 from pathlib import Path
 
 from app.cache import cached
+from app.formatters import format_uptime
 
 try:
     import psutil
@@ -51,18 +52,6 @@ def get_disk_percent():
         return float(psutil.disk_usage("/").percent)
 
     return cached("disk_percent", DISK_TTL_SECONDS, 0.0, load)
-
-
-def format_uptime(seconds):
-    days = seconds // 86400
-    hours = (seconds % 86400) // 3600
-    minutes = (seconds % 3600) // 60
-
-    if days:
-        return f"{days}d {hours}h"
-    if hours:
-        return f"{hours}h {minutes}m"
-    return f"{minutes}m"
 
 
 def get_uptime():

@@ -3,6 +3,7 @@ import subprocess
 import time
 
 from app.cache import cached
+from app.formatters import format_bytes
 
 try:
     import psutil
@@ -43,17 +44,6 @@ def get_network_interface():
         return "--"
 
     return cached("network_interface", NETWORK_TTL_SECONDS, "--", load)
-
-
-def format_bytes(value):
-    units = ["B", "KB", "MB", "GB", "TB"]
-    size = float(value)
-    for unit in units:
-        if size < 1024 or unit == units[-1]:
-            if unit == "B":
-                return f"{size:.0f}{unit}"
-            return f"{size:.1f}{unit}"
-        size /= 1024
 
 
 def get_network_totals():
