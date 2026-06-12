@@ -12,6 +12,16 @@ Dashboard para una pantalla TFT en Raspberry Pi, con una API FastAPI y una web e
 | --- | --- |
 | ![System](images/SystemView.png) | ![Weather](images/WeatherView.png) |
 
+### Modo claro
+
+| Home | Network |
+| --- | --- |
+| ![Home light](images/WelcomeViewLight.png) | ![Network light](images/NetworkViewLight.png) |
+
+| System | Weather |
+| --- | --- |
+| ![System light](images/SystemViewLight.png) | ![Weather light](images/WeatherViewLight.png) |
+
 ## Caracteristicas
 
 - Render para pantalla TFT `128x128`.
