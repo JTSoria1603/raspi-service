@@ -37,7 +37,7 @@ controller = DashboardController()
 
 async def refresh_loop():
     while True:
-        controller.refresh()
+        await asyncio.to_thread(controller.refresh)
         await asyncio.sleep(REFRESH_SECONDS)
 
 
@@ -114,10 +114,14 @@ def logo_png():
 
 
 @app.get("/weather/icon.png")
-def weather_icon_png(size: int = 128):
+async def weather_icon_png(size: int = 128):
     size = max(16, min(size, 256))
-    system_snapshot = controller.system()
-    icon = weather_icon_bytes(system_snapshot.get("weather_icon_url"), size=(size, size))
+    system_snapshot = await asyncio.to_thread(controller.system)
+    icon = await asyncio.to_thread(
+        weather_icon_bytes,
+        system_snapshot.get("weather_icon_url"),
+        size=(size, size),
+    )
     if not icon:
         raise HTTPException(status_code=404, detail="Weather icon not found")
 
@@ -130,34 +134,36 @@ def system():
 
 
 @app.post("/screen/{screen_name}", response_model=DashboardStateResponse)
-def set_screen(screen_name: str):
-    result = controller.set_screen(screen_name)
+async def set_screen(screen_name: str):
+    result = await asyncio.to_thread(controller.set_screen, screen_name)
     if result is None:
         raise HTTPException(status_code=404, detail="Unknown screen")
     return result
 
 
 @app.post("/nav/next", response_model=DashboardStateResponse)
-def nav_next():
-    return controller.next_screen()
+async def nav_next():
+    return await asyncio.to_thread(controller.next_screen)
 
 
 @app.post("/nav/prev", response_model=DashboardStateResponse)
-def nav_previous():
-    return controller.previous_screen()
+async def nav_previous():
+    return await asyncio.to_thread(controller.previous_screen)
 
 
 @app.post("/refresh", response_model=DashboardStateResponse)
-def refresh():
-    return controller.refresh()
+async def refresh():
+    return await asyncio.to_thread(controller.refresh)
 
 
 @app.get("/preview.png")
-def preview_png():
-    return StreamingResponse(controller.preview_png(), media_type="image/png")
+async def preview_png():
+    preview = await asyncio.to_thread(controller.preview_png)
+    return StreamingResponse(preview, media_type="image/png")
 
 
 @app.get("/preview-large.png")
-def preview_large_png():
-    return StreamingResponse(controller.preview_png(scale=4), media_type="image/png")
+async def preview_large_png():
+    preview = await asyncio.to_thread(controller.preview_png, scale=4)
+    return StreamingResponse(preview, media_type="image/png")
 

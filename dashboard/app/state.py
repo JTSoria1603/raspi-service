@@ -1,4 +1,6 @@
+import logging
 import threading
+import time
 from datetime import datetime
 from io import BytesIO
 
@@ -9,6 +11,9 @@ from app.display import DisplayDriver
 from app.screens import home, network, system, weather
 from app.snapshot import get_system_snapshot
 
+
+logger = logging.getLogger(__name__)
+SLOW_REFRESH_SECONDS = 1.0
 
 SCREEN_RENDERERS = {
     "home": home.render,
@@ -21,6 +26,7 @@ SCREEN_RENDERERS = {
 class DashboardController:
     def __init__(self):
         self._lock = threading.Lock()
+        self._refresh_lock = threading.Lock()
         self.display = DisplayDriver()
         self.current_screen = SCREEN_ORDER[0]
         self.last_snapshot = None
@@ -74,17 +80,23 @@ class DashboardController:
         return self.refresh()
 
     def refresh(self):
-        snapshot = get_system_snapshot()
+        with self._refresh_lock:
+            started_at = time.monotonic()
+            snapshot = get_system_snapshot()
 
-        with self._lock:
-            renderer = SCREEN_RENDERERS[self.current_screen]
-            image = renderer(snapshot)
-            self.last_snapshot = snapshot
-            self.last_image = image
-            self.last_render_at = datetime.now().isoformat(timespec="seconds")
-            self.render_count += 1
+            with self._lock:
+                screen = self.current_screen
+                renderer = SCREEN_RENDERERS[screen]
+                image = renderer(snapshot)
+                self.last_snapshot = snapshot
+                self.last_image = image
+                self.last_render_at = datetime.now().isoformat(timespec="seconds")
+                self.render_count += 1
 
-        self.display.show(image)
+            self.display.show(image)
+            elapsed = time.monotonic() - started_at
+            if elapsed > SLOW_REFRESH_SECONDS:
+                logger.warning("Slow refresh screen=%s duration=%.2fs", screen, elapsed)
         return self.state()
 
     def debug(self):
