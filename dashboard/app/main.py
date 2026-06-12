@@ -419,6 +419,40 @@ def web_ui():
       line-height: 1;
     }
 
+    .system-extra {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2%;
+      margin-top: 2%;
+    }
+
+    .system-chip {
+      border: 1px solid #24313f;
+      background: #05090d;
+      padding: 7% 8%;
+      min-width: 0;
+    }
+
+    .system-chip span {
+      display: block;
+      color: #00e7ef;
+      font-size: clamp(8px, 2.7cqw, 14px);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .system-chip strong {
+      display: block;
+      color: #fff;
+      font-size: clamp(10px, 3.4cqw, 18px);
+      font-weight: 900;
+      line-height: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .compact-foot {
       position: absolute;
       left: 0;
@@ -845,6 +879,15 @@ def web_ui():
             <div class="system-bottom">
               <span>UP ${escapeText(sys.uptime)}</span>
               <span>L ${escapeText(sys.load_avg)}</span>
+            </div>
+
+            <div class="system-extra">
+              <div class="system-chip"><span>PROC:</span><strong>${escapeText(sys.process_count)}</strong></div>
+              <div class="system-chip"><span>NET:</span><strong style="color:${sys.internet_online ? "#00ff47" : "#ff3b4f"}">${sys.internet_online ? "OK" : "OFF"}</strong></div>
+              <div class="system-chip"><span>IF:</span><strong>${escapeText(sys.network_interface)}</strong></div>
+              <div class="system-chip"><span>LINKS:</span><strong>${escapeText(sys.network_up_interfaces)}</strong></div>
+              <div class="system-chip"><span>RX:</span><strong>${escapeText(sys.network_rx)}</strong></div>
+              <div class="system-chip"><span>TX:</span><strong>${escapeText(sys.network_tx)}</strong></div>
             </div>
           </div>
 
