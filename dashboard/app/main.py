@@ -1,4 +1,5 @@
 import asyncio
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
@@ -8,10 +9,7 @@ from app.config import LOCAL_LOGO_PATH, RASPI_LOGO_PATH, REFRESH_SECONDS, WEB_DI
 from app.state import DashboardController
 
 
-app = FastAPI(title="TFT Dashboard API")
-app.mount("/web", StaticFiles(directory=WEB_DIR), name="web")
 controller = DashboardController()
-refresh_task = None
 
 
 async def refresh_loop():
@@ -20,16 +18,21 @@ async def refresh_loop():
         await asyncio.sleep(REFRESH_SECONDS)
 
 
-@app.on_event("startup")
-async def startup():
-    global refresh_task
+@asynccontextmanager
+async def lifespan(app):
     refresh_task = asyncio.create_task(refresh_loop())
-
-
-@app.on_event("shutdown")
-async def shutdown():
-    if refresh_task:
+    try:
+        yield
+    finally:
         refresh_task.cancel()
+        try:
+            await refresh_task
+        except asyncio.CancelledError:
+            pass
+
+
+app = FastAPI(title="TFT Dashboard API", lifespan=lifespan)
+app.mount("/web", StaticFiles(directory=WEB_DIR), name="web")
 
 
 @app.get("/health")
