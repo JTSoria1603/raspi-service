@@ -317,13 +317,13 @@ def web_ui():
       position: absolute;
       inset: 5.5%;
       display: grid;
-      gap: 4%;
+      gap: 2.8%;
       align-content: start;
       color: #fff;
     }
 
     .mirror-title {
-      padding-bottom: 4%;
+      padding-bottom: 3%;
       border-bottom: 4px solid #001cff;
       font-size: clamp(24px, 8cqw, 42px);
       font-weight: 800;
@@ -331,8 +331,8 @@ def web_ui():
 
     .mirror-row {
       display: grid;
-      gap: 1%;
-      font-size: clamp(20px, 6.8cqw, 34px);
+      gap: 0.5%;
+      font-size: clamp(17px, 5.2cqw, 27px);
       font-weight: 750;
       line-height: 1.08;
     }
@@ -528,8 +528,13 @@ def web_ui():
           ["Status", sys.tailscale_online ? "online" : "offline"]
         ],
         system: [
+          ["CPU", Math.round(sys.cpu_percent) + "%"],
           ["CPU temp", sys.cpu_temp],
-          ["RAM", Math.round(sys.ram_percent) + "%"]
+          ["RAM", Math.round(sys.ram_percent) + "%"],
+          ["Disco", Math.round(sys.disk_percent) + "%"],
+          ["Uptime", sys.uptime],
+          ["Load", sys.load_avg],
+          ["Procesos", sys.process_count]
         ],
         weather: [
           ["Concepcion", sys.weather_temp + "C"],

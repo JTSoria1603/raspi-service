@@ -1,6 +1,7 @@
 import subprocess
 import time
 from dataclasses import asdict, dataclass
+from pathlib import Path
 
 try:
     import psutil
@@ -23,8 +24,13 @@ class SystemSnapshot:
     local_ip: str
     tailscale_ip: str
     tailscale_online: bool
+    cpu_percent: float
     cpu_temp: str
     ram_percent: float
+    disk_percent: float
+    uptime: str
+    load_avg: str
+    process_count: int
     weather_temp: str
     weather_desc: str
 
@@ -84,6 +90,69 @@ def get_ram_percent():
         return 0.0
 
 
+def get_cpu_percent():
+    if psutil is None:
+        return 0.0
+
+    try:
+        return float(psutil.cpu_percent(interval=None))
+    except Exception:
+        return 0.0
+
+
+def get_disk_percent():
+    if psutil is None:
+        return 0.0
+
+    try:
+        return float(psutil.disk_usage("/").percent)
+    except Exception:
+        return 0.0
+
+
+def format_uptime(seconds):
+    days = seconds // 86400
+    hours = (seconds % 86400) // 3600
+    minutes = (seconds % 3600) // 60
+
+    if days:
+        return f"{days}d {hours}h"
+    if hours:
+        return f"{hours}h {minutes}m"
+    return f"{minutes}m"
+
+
+def get_uptime():
+    try:
+        if psutil is not None:
+            seconds = int(time.time() - psutil.boot_time())
+            return format_uptime(seconds)
+
+        uptime_path = Path("/proc/uptime")
+        seconds = int(float(uptime_path.read_text().split()[0]))
+        return format_uptime(seconds)
+    except Exception:
+        return "--"
+
+
+def get_load_avg():
+    try:
+        load1, load5, _load15 = psutil.getloadavg() if psutil is not None else (0, 0, 0)
+        return f"{load1:.2f}/{load5:.2f}"
+    except Exception:
+        return "--"
+
+
+def get_process_count():
+    if psutil is None:
+        return 0
+
+    try:
+        return len(psutil.pids())
+    except Exception:
+        return 0
+
+
 def get_weather():
     global _weather_cache, _weather_cache_at
 
@@ -117,8 +186,13 @@ def get_system_snapshot():
         local_ip=get_ip(),
         tailscale_ip=get_tailscale_ip(),
         tailscale_online=is_tailscale_online(),
+        cpu_percent=get_cpu_percent(),
         cpu_temp=get_cpu_temp(),
         ram_percent=get_ram_percent(),
+        disk_percent=get_disk_percent(),
+        uptime=get_uptime(),
+        load_avg=get_load_avg(),
+        process_count=get_process_count(),
         weather_temp=weather_temp,
         weather_desc=weather_desc,
     )
