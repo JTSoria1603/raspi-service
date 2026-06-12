@@ -800,6 +800,38 @@ def web_ui():
         gap: 10px;
         padding-top: 10px;
       }
+
+      .network-body {
+        top: 20%;
+        bottom: 20%;
+        gap: 2%;
+      }
+
+      .network-primary {
+        gap: 1%;
+      }
+
+      .network-primary span,
+      .network-tile span {
+        font-size: clamp(8px, 3cqw, 12px);
+      }
+
+      .network-primary strong {
+        font-size: clamp(20px, 7.2cqw, 30px);
+      }
+
+      .network-grid {
+        gap: 2%;
+      }
+
+      .network-tile {
+        padding: 3.5% 4%;
+      }
+
+      .network-tile strong {
+        font-size: clamp(10px, 3.6cqw, 15px);
+        margin-top: 3px;
+      }
     }
 
     @media (max-width: 420px) {
@@ -833,6 +865,18 @@ def web_ui():
 
       .controls {
         border-radius: 6px;
+      }
+
+      .network-body {
+        bottom: 21%;
+      }
+
+      .network-tile {
+        padding: 3% 4%;
+      }
+
+      .network-tile strong {
+        font-size: clamp(9px, 3.4cqw, 14px);
       }
     }
 
