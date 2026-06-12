@@ -810,10 +810,11 @@ def web_ui():
             </div>
 
             <div class="weather-grid">
-              <div class="weather-tile"><span>Sensacion</span><strong>${escapeText(sys.weather_feels_like)}C</strong></div>
-              <div class="weather-tile"><span>Humedad</span><strong>${escapeText(sys.weather_humidity)}%</strong></div>
-              <div class="weather-tile"><span>Viento</span><strong>${escapeText(sys.weather_wind_kmph)} km/h</strong></div>
-              <div class="weather-tile"><span>Lluvia</span><strong>${escapeText(sys.weather_precip_mm)} mm</strong></div>
+              <div class="weather-tile"><span>Sensacion:</span><strong>${escapeText(sys.weather_feels_like)}C</strong></div>
+              <div class="weather-tile"><span>Humedad:</span><strong>${escapeText(sys.weather_humidity)}%</strong></div>
+              <div class="weather-tile"><span>Viento:</span><strong>${escapeText(sys.weather_wind_kmph)} km/h</strong></div>
+              <div class="weather-tile"><span>Lluvia:</span><strong>${escapeText(sys.weather_precip_mm)} mm</strong></div>
+              <div class="weather-tile"><span>Presion:</span><strong>${escapeText(sys.weather_pressure_mb)} mb</strong></div>
             </div>
           </div>
 
@@ -847,7 +848,8 @@ def web_ui():
           ["Estado", sys.weather_desc],
           ["Humedad", sys.weather_humidity + "%"],
           ["Viento", sys.weather_wind_kmph + " km/h"],
-          ["Lluvia", sys.weather_precip_mm + " mm"]
+          ["Lluvia", sys.weather_precip_mm + " mm"],
+          ["Presion", sys.weather_pressure_mb + " mb"]
         ]
       };
       const rows = rowsByScreen[state.screen] || [];

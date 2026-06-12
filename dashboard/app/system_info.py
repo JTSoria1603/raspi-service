@@ -25,6 +25,7 @@ UNKNOWN_WEATHER = {
     "humidity": "--",
     "wind_kmph": "--",
     "precip_mm": "--",
+    "pressure_mb": "--",
     "observed_at": "--",
 }
 
@@ -47,6 +48,7 @@ class SystemSnapshot:
     weather_humidity: str
     weather_wind_kmph: str
     weather_precip_mm: str
+    weather_pressure_mb: str
     weather_observed_at: str
 
     def to_dict(self):
@@ -192,6 +194,7 @@ def get_weather():
             "humidity": current.get("humidity", "--"),
             "wind_kmph": current.get("windspeedKmph", "--"),
             "precip_mm": current.get("precipMM", "--"),
+            "pressure_mb": current.get("pressure", "--"),
             "observed_at": current.get("localObsDateTime", "--"),
         }
         _weather_cache_at = now
@@ -222,5 +225,6 @@ def get_system_snapshot():
         weather_humidity=weather["humidity"],
         weather_wind_kmph=weather["wind_kmph"],
         weather_precip_mm=weather["precip_mm"],
+        weather_pressure_mb=weather["pressure_mb"],
         weather_observed_at=weather["observed_at"],
     )

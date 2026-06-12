@@ -8,15 +8,16 @@ def render(snapshot):
     draw.text((4, 27), "Concepcion", font=font, fill="cyan")
 
     draw.text((4, 43), f"{snapshot.weather_temp}C", font=font, fill="cyan")
-    draw.text((50, 43), f"ST {snapshot.weather_feels_like}C", font=font, fill="white")
+    draw.text((50, 43), f"ST:{snapshot.weather_feels_like}C", font=font, fill="white")
     draw_weather_icon(draw, snapshot.weather_desc, x=94, y=38)
 
     draw.text((4, 62), snapshot.weather_desc[:20], font=font, fill="white")
 
-    draw.text((4, 80), f"HUM {snapshot.weather_humidity}%", font=font, fill="yellow")
-    draw.text((70, 80), f"V {snapshot.weather_wind_kmph}k", font=font, fill="yellow")
+    draw.text((4, 80), f"HUM:{snapshot.weather_humidity}%", font=font, fill="yellow")
+    draw.text((70, 80), f"V:{snapshot.weather_wind_kmph}km", font=font, fill="yellow")
 
-    draw.text((4, 96), f"LL {snapshot.weather_precip_mm}mm", font=font, fill="green")
+    draw.text((4, 96), f"LL:{snapshot.weather_precip_mm}mm", font=font, fill="green")
+    draw.text((68, 96), f"P:{snapshot.weather_pressure_mb}", font=font, fill="green")
 
     draw_footer(draw, font, snapshot)
     return image
