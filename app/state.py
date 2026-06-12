@@ -1,6 +1,8 @@
 import threading
 from io import BytesIO
 
+from PIL import Image
+
 from app.config import SCREEN_ORDER
 from app.display import DisplayDriver
 from app.screens import home, network, system, weather
@@ -78,7 +80,7 @@ class DashboardController:
         self.display.show(image)
         return self.state()
 
-    def preview_png(self):
+    def preview_png(self, scale=1):
         with self._lock:
             image = self.last_image
 
@@ -86,6 +88,10 @@ class DashboardController:
             self.refresh()
             with self._lock:
                 image = self.last_image
+
+        if scale > 1:
+            width, height = image.size
+            image = image.resize((width * scale, height * scale), Image.Resampling.NEAREST)
 
         buffer = BytesIO()
         image.save(buffer, format="PNG")
