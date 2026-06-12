@@ -342,6 +342,106 @@ def web_ui():
       font-size: 0.72em;
     }
 
+    .compact-display {
+      position: absolute;
+      inset: 0;
+      padding: 3.2%;
+      color: #fff;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, Helvetica, sans-serif;
+    }
+
+    .compact-head {
+      height: 16.4%;
+      border-bottom: 4px solid #001cff;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      padding-top: 0.5%;
+      font-size: clamp(14px, 4.2cqw, 22px);
+      font-weight: 800;
+    }
+
+    .system-body {
+      position: absolute;
+      left: 3.2%;
+      right: 3.2%;
+      top: 21%;
+      bottom: 17%;
+      display: grid;
+      gap: 3.5%;
+      align-content: start;
+    }
+
+    .system-line {
+      display: grid;
+      gap: 2px;
+    }
+
+    .system-labels {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+      font-size: clamp(13px, 4.7cqw, 24px);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .system-labels .name {
+      color: var(--metric-color);
+      text-shadow: 0 0 8px color-mix(in srgb, var(--metric-color), transparent 45%);
+    }
+
+    .system-labels .value {
+      color: #fff;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.24);
+    }
+
+    .system-bar {
+      height: clamp(7px, 2cqw, 11px);
+      border: 2px solid #fff;
+      background: #050505;
+    }
+
+    .system-fill {
+      height: 100%;
+      width: min(max(var(--percent), 0%), 100%);
+      background: var(--metric-color);
+    }
+
+    .system-bottom {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3%;
+      color: #fff;
+      font-size: clamp(12px, 4cqw, 20px);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .compact-foot {
+      position: absolute;
+      left: 3.2%;
+      right: 3.2%;
+      bottom: 3.2%;
+      height: 13%;
+      border-top: 4px solid #001cff;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 8px;
+      font-size: clamp(11px, 3.8cqw, 19px);
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .compact-dot {
+      width: clamp(14px, 5.6cqw, 28px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #00ff47;
+      box-shadow: 0 0 10px rgba(0, 255, 71, 0.55);
+    }
+
     .controls {
       display: grid;
       gap: 12px;
@@ -520,6 +620,59 @@ def web_ui():
       `;
     }
 
+    function percentStyle(value) {
+      return Math.min(Math.max(Number(value) || 0, 0), 100) + "%";
+    }
+
+    function renderSystemScreen(sys) {
+      const tail = sys.tailscale_ip && sys.tailscale_ip !== "No TS" ? sys.tailscale_ip : "No IP";
+      const tailOnline = sys.tailscale_online ? "#00ff47" : "#ff3b4f";
+      return `
+        <div class="compact-display">
+          <div class="compact-head">
+            <span>System</span>
+            <span>${nowText()}</span>
+          </div>
+
+          <div class="system-body">
+            <div class="system-line" style="--metric-color:#dfe600">
+              <div class="system-labels">
+                <span class="name">CPU ${Math.round(sys.cpu_percent)}%</span>
+                <span class="value">${escapeText(sys.cpu_temp)}</span>
+              </div>
+              <div class="system-bar"><div class="system-fill" style="--percent:${percentStyle(sys.cpu_percent)}"></div></div>
+            </div>
+
+            <div class="system-line" style="--metric-color:#00e7ef">
+              <div class="system-labels">
+                <span class="name">RAM ${Math.round(sys.ram_percent)}%</span>
+                <span></span>
+              </div>
+              <div class="system-bar"><div class="system-fill" style="--percent:${percentStyle(sys.ram_percent)}"></div></div>
+            </div>
+
+            <div class="system-line" style="--metric-color:#00ff47">
+              <div class="system-labels">
+                <span class="name">DSK ${Math.round(sys.disk_percent)}%</span>
+                <span></span>
+              </div>
+              <div class="system-bar"><div class="system-fill" style="--percent:${percentStyle(sys.disk_percent)}"></div></div>
+            </div>
+
+            <div class="system-bottom">
+              <span>UP ${escapeText(sys.uptime)}</span>
+              <span>L ${escapeText(sys.load_avg)}</span>
+            </div>
+          </div>
+
+          <div class="compact-foot">
+            <span>TS:${escapeText(tail)}</span>
+            <span class="compact-dot" style="background:${tailOnline}"></span>
+          </div>
+        </div>
+      `;
+    }
+
     function renderDetailScreen(state, sys) {
       const rowsByScreen = {
         network: [
@@ -557,9 +710,13 @@ def web_ui():
 
     function renderMirror(state, sys) {
       const preview = document.getElementById("preview");
-      preview.innerHTML = state.screen === "home"
-        ? renderHome(sys)
-        : renderDetailScreen(state, sys);
+      if (state.screen === "home") {
+        preview.innerHTML = renderHome(sys);
+      } else if (state.screen === "system") {
+        preview.innerHTML = renderSystemScreen(sys);
+      } else {
+        preview.innerHTML = renderDetailScreen(state, sys);
+      }
     }
 
     async function api(path, options) {
