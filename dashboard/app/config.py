@@ -3,7 +3,7 @@ from pathlib import Path
 
 DISPLAY_WIDTH = 128
 DISPLAY_HEIGHT = 128
-REFRESH_SECONDS = 1
+REFRESH_SECONDS = 3
 
 SCREEN_ORDER = ["home", "network", "system", "weather"]
 
