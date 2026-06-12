@@ -1,9 +1,9 @@
 import asyncio
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 
-from app.config import REFRESH_SECONDS
+from app.config import LOCAL_LOGO_PATH, RASPI_LOGO_PATH, REFRESH_SECONDS
 from app.state import DashboardController
 
 
@@ -54,7 +54,7 @@ def web_ui():
       --text: #e9f0f7;
       --muted: #9aa8b7;
       --cyan: #21d4fd;
-      --green: #43d17a;
+      --green: #00ff47;
       --amber: #f5c542;
       --red: #ff5a66;
     }
@@ -68,7 +68,7 @@ def web_ui():
       min-height: 100vh;
       background: radial-gradient(circle at 50% 0%, #17202a 0, var(--bg) 42rem);
       color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, Helvetica, sans-serif;
       display: grid;
       place-items: center;
       padding: 24px;
@@ -139,7 +139,7 @@ def web_ui():
       border: 1px solid #1f2933;
       position: relative;
       overflow: hidden;
-      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, Helvetica, sans-serif;
       container-type: inline-size;
     }
 
@@ -168,14 +168,16 @@ def web_ui():
     .welcome strong,
     .clock {
       font-size: clamp(24px, 8.5cqw, 43px);
-      font-weight: 800;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+      font-weight: 900;
+      letter-spacing: 0;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.32);
     }
 
     .welcome span {
       color: #00e7ef;
       font-size: clamp(22px, 8cqw, 40px);
-      font-weight: 700;
+      font-weight: 900;
+      letter-spacing: 0;
       text-shadow: 0 0 10px rgba(0, 231, 239, 0.32);
     }
 
@@ -202,13 +204,14 @@ def web_ui():
       gap: 0.55ch;
       min-width: 0;
       font-size: clamp(22px, 8cqw, 40px);
-      font-weight: 800;
+      font-weight: 900;
       white-space: nowrap;
+      letter-spacing: 0;
     }
 
     .readout .label {
       color: var(--readout-color);
-      text-shadow: 0 0 10px color-mix(in srgb, var(--readout-color), transparent 60%);
+      text-shadow: 0 0 9px color-mix(in srgb, var(--readout-color), transparent 50%);
     }
 
     .readout .value {
@@ -230,57 +233,10 @@ def web_ui():
 
     .berry {
       width: 34%;
-      min-width: 86px;
+      min-width: 92px;
       aspect-ratio: 1;
-      position: relative;
-    }
-
-    .berry .fruit,
-    .berry .seed,
-    .berry .leaf {
-      position: absolute;
-      border-radius: 50%;
-    }
-
-    .berry .fruit {
-      inset: 28% 18% 10% 18%;
-      background: #e91b5f;
-      filter: drop-shadow(0 0 8px rgba(233, 27, 95, 0.55));
-      clip-path: polygon(50% 0, 82% 16%, 100% 50%, 78% 88%, 50% 100%, 22% 88%, 0 50%, 18% 16%);
-    }
-
-    .berry .seed {
-      width: 23%;
-      height: 23%;
-      background: #7a1238;
-      border: 2px solid #070707;
-    }
-
-    .berry .s1 { left: 39%; top: 31%; }
-    .berry .s2 { left: 20%; top: 48%; }
-    .berry .s3 { left: 55%; top: 48%; }
-    .berry .s4 { left: 36%; top: 65%; }
-    .berry .s5 { left: 65%; top: 69%; }
-    .berry .s6 { left: 14%; top: 72%; }
-
-    .berry .leaf {
-      width: 32%;
-      height: 18%;
-      background: #63cc39;
-      top: 9%;
-      filter: drop-shadow(0 0 6px rgba(99, 204, 57, 0.5));
-    }
-
-    .berry .l1 {
-      left: 26%;
-      transform: rotate(28deg);
-      border-radius: 80% 20% 80% 20%;
-    }
-
-    .berry .l2 {
-      right: 24%;
-      transform: rotate(-28deg);
-      border-radius: 20% 80% 20% 80%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(255, 45, 105, 0.5));
     }
 
     .cloud {
@@ -344,7 +300,7 @@ def web_ui():
 
     .tail-ip {
       font-size: clamp(20px, 7.2cqw, 36px);
-      font-weight: 800;
+      font-weight: 900;
       line-height: 1;
       text-shadow: 0 0 10px rgba(255, 255, 255, 0.26);
     }
@@ -522,7 +478,7 @@ def web_ui():
 
     function renderHome(sys) {
       const tail = sys.tailscale_ip && sys.tailscale_ip !== "No TS" ? sys.tailscale_ip : "No IP";
-      const tailOnline = sys.tailscale_online ? "green" : "red";
+      const tailOnline = sys.tailscale_online ? "#00ff47" : "#ff3b4f";
       return `
         <div class="display-inner">
           <div class="screen-head">
@@ -535,7 +491,7 @@ def web_ui():
 
           <div class="home-body">
             <div class="readouts">
-              <div class="readout" style="--readout-color:#00a919">
+              <div class="readout" style="--readout-color:#00ff47">
                 <span class="label">IP:</span>
                 <span class="value">${escapeText(sys.local_ip)}</span>
               </div>
@@ -551,12 +507,7 @@ def web_ui():
             </div>
 
             <div class="art-stack">
-              <div class="berry" aria-hidden="true">
-                <div class="leaf l1"></div><div class="leaf l2"></div>
-                <div class="fruit"></div>
-                <div class="seed s1"></div><div class="seed s2"></div><div class="seed s3"></div>
-                <div class="seed s4"></div><div class="seed s5"></div><div class="seed s6"></div>
-              </div>
+              <img class="berry" src="/logo.png" alt="">
               <div class="cloud" aria-hidden="true"><span></span><span></span></div>
             </div>
           </div>
@@ -674,6 +625,15 @@ def web_ui():
 @app.get("/state")
 def state():
     return controller.state()
+
+
+@app.get("/logo.png")
+def logo_png():
+    for path in (LOCAL_LOGO_PATH, RASPI_LOGO_PATH):
+        if path.exists():
+            return FileResponse(path)
+
+    raise HTTPException(status_code=404, detail="Logo not found")
 
 
 @app.get("/system")
