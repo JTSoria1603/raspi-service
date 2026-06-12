@@ -641,6 +641,10 @@ def web_ui():
       min-height: 0;
     }
 
+    .network-mobile-hide {
+      display: block;
+    }
+
     .network-tile strong {
       display: block;
       color: #fff;
@@ -704,21 +708,6 @@ def web_ui():
     button.icon {
       font-size: 18px;
       font-weight: 700;
-    }
-
-    .metric {
-      display: grid;
-      gap: 6px;
-      border-top: 1px solid var(--line);
-      padding-top: 12px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .metric strong {
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
     }
 
     @media (max-width: 900px) {
@@ -794,13 +783,6 @@ def web_ui():
         font-size: 15px;
       }
 
-      .metric {
-        grid-template-columns: auto 1fr;
-        align-items: baseline;
-        gap: 10px;
-        padding-top: 10px;
-      }
-
       .network-body {
         top: 20%;
         bottom: 20%;
@@ -822,6 +804,14 @@ def web_ui():
 
       .network-grid {
         gap: 2%;
+      }
+
+      .network-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .network-mobile-hide {
+        display: none;
       }
 
       .network-tile {
@@ -868,7 +858,7 @@ def web_ui():
       }
 
       .network-body {
-        bottom: 21%;
+        bottom: 22%;
       }
 
       .network-tile {
@@ -900,6 +890,7 @@ def web_ui():
       button {
         min-height: 38px;
       }
+
     }
   </style>
 </head>
@@ -924,10 +915,6 @@ def web_ui():
           <button class="icon" type="button" title="Siguiente" onclick="nav('next')">&gt;</button>
         </div>
 
-        <div class="metric">
-          <strong id="screen">-</strong>
-          <span id="system">-</span>
-        </div>
       </aside>
     </section>
   </main>
@@ -936,8 +923,6 @@ def web_ui():
     const screens = document.getElementById("screens");
     const statusText = document.getElementById("status");
     const dot = document.getElementById("dot");
-    const screenText = document.getElementById("screen");
-    const systemText = document.getElementById("system");
 
     function escapeText(value) {
       return String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -1124,12 +1109,12 @@ def web_ui():
 
             <div class="network-grid">
               <div class="network-tile"><span>Interface:</span><strong>${escapeText(sys.network_interface)}</strong></div>
-              <div class="network-tile"><span>Status:</span><strong class="network-status" style="color:${tailOnline}">${status}</strong></div>
+              <div class="network-tile network-mobile-hide"><span>Status:</span><strong class="network-status" style="color:${tailOnline}">${status}</strong></div>
               <div class="network-tile"><span>Internet:</span><strong style="color:${sys.internet_online ? "#00ff47" : "#ff3b4f"}">${sys.internet_online ? "OK" : "OFF"}</strong></div>
               <div class="network-tile"><span>Tailscale:</span><strong>${escapeText(tail)}</strong></div>
-              <div class="network-tile"><span>Links:</span><strong>${escapeText(sys.network_up_interfaces)}</strong></div>
+              <div class="network-tile network-mobile-hide"><span>Links:</span><strong>${escapeText(sys.network_up_interfaces)}</strong></div>
               <div class="network-tile"><span>RX:</span><strong>${escapeText(sys.network_rx)}</strong></div>
-              <div class="network-tile"><span>TX:</span><strong>${escapeText(sys.network_tx)}</strong></div>
+              <div class="network-tile network-mobile-hide"><span>TX:</span><strong>${escapeText(sys.network_tx)}</strong></div>
             </div>
           </div>
 
@@ -1214,10 +1199,7 @@ def web_ui():
       renderScreens(state);
       dot.classList.toggle("on", state.display_enabled);
       statusText.textContent = state.display_enabled ? "display on" : "mirror";
-      screenText.textContent = state.screen;
-
       const sys = await api("/system");
-      systemText.textContent = "CPU " + tempText(sys.cpu_temp) + " / RAM " + Math.round(sys.ram_percent) + "%";
       renderMirror(state, sys);
       return state;
     }
