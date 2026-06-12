@@ -442,6 +442,122 @@ def web_ui():
       box-shadow: 0 0 10px rgba(0, 255, 71, 0.55);
     }
 
+    .weather-body {
+      position: absolute;
+      left: 5.5%;
+      right: 5.5%;
+      top: 21%;
+      bottom: 17%;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 4%;
+    }
+
+    .weather-place {
+      color: #00e7ef;
+      font-size: clamp(16px, 5.4cqw, 28px);
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: 0 0 9px rgba(0, 231, 239, 0.35);
+    }
+
+    .weather-main {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 4%;
+    }
+
+    .weather-temp {
+      color: #00e7ef;
+      font-size: clamp(34px, 12cqw, 62px);
+      font-weight: 900;
+      line-height: 0.95;
+      text-shadow: 0 0 12px rgba(0, 231, 239, 0.35);
+    }
+
+    .weather-icon {
+      width: clamp(72px, 22cqw, 116px);
+      height: clamp(54px, 17cqw, 88px);
+      position: relative;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+    }
+
+    .weather-icon::before,
+    .weather-icon::after,
+    .weather-icon span {
+      content: "";
+      position: absolute;
+      background: #fff;
+      border-radius: 999px;
+    }
+
+    .weather-icon::before {
+      left: 5%;
+      right: 5%;
+      bottom: 10%;
+      height: 38%;
+    }
+
+    .weather-icon::after {
+      left: 30%;
+      top: 4%;
+      width: 42%;
+      height: 68%;
+    }
+
+    .weather-icon span:first-child {
+      left: 11%;
+      top: 28%;
+      width: 40%;
+      height: 52%;
+    }
+
+    .weather-icon span:last-child {
+      right: 10%;
+      top: 35%;
+      width: 34%;
+      height: 44%;
+    }
+
+    .weather-desc {
+      color: #fff;
+      font-size: clamp(16px, 5.2cqw, 27px);
+      font-weight: 850;
+      line-height: 1.1;
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3%;
+      align-self: end;
+    }
+
+    .weather-tile {
+      border: 1px solid #24313f;
+      background: #05090d;
+      padding: 5%;
+      min-height: 0;
+    }
+
+    .weather-tile span {
+      display: block;
+      color: #00e7ef;
+      font-size: clamp(10px, 3.5cqw, 17px);
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .weather-tile strong {
+      display: block;
+      color: #fff;
+      font-size: clamp(14px, 5cqw, 25px);
+      font-weight: 900;
+      line-height: 1;
+    }
+
     .controls {
       display: grid;
       gap: 12px;
@@ -673,6 +789,42 @@ def web_ui():
       `;
     }
 
+    function renderWeatherScreen(sys) {
+      const tail = sys.tailscale_ip && sys.tailscale_ip !== "No TS" ? sys.tailscale_ip : "No IP";
+      const tailOnline = sys.tailscale_online ? "#00ff47" : "#ff3b4f";
+      return `
+        <div class="compact-display">
+          <div class="compact-head">
+            <span>Clima</span>
+            <span>${nowText()}</span>
+          </div>
+
+          <div class="weather-body">
+            <div class="weather-place">Concepcion</div>
+            <div class="weather-main">
+              <div>
+                <div class="weather-temp">${escapeText(sys.weather_temp)}C</div>
+                <div class="weather-desc">${escapeText(sys.weather_desc)}</div>
+              </div>
+              <div class="weather-icon" aria-hidden="true"><span></span><span></span></div>
+            </div>
+
+            <div class="weather-grid">
+              <div class="weather-tile"><span>Sensacion</span><strong>${escapeText(sys.weather_feels_like)}C</strong></div>
+              <div class="weather-tile"><span>Humedad</span><strong>${escapeText(sys.weather_humidity)}%</strong></div>
+              <div class="weather-tile"><span>Viento</span><strong>${escapeText(sys.weather_wind_kmph)} km/h</strong></div>
+              <div class="weather-tile"><span>Lluvia</span><strong>${escapeText(sys.weather_precip_mm)} mm</strong></div>
+            </div>
+          </div>
+
+          <div class="compact-foot">
+            <span>TS:${escapeText(tail)}</span>
+            <span class="compact-dot" style="background:${tailOnline}"></span>
+          </div>
+        </div>
+      `;
+    }
+
     function renderDetailScreen(state, sys) {
       const rowsByScreen = {
         network: [
@@ -690,8 +842,12 @@ def web_ui():
           ["Procesos", sys.process_count]
         ],
         weather: [
-          ["Concepcion", sys.weather_temp + "C"],
-          ["Estado", sys.weather_desc]
+          ["Temp", sys.weather_temp + "C"],
+          ["Sensacion", sys.weather_feels_like + "C"],
+          ["Estado", sys.weather_desc],
+          ["Humedad", sys.weather_humidity + "%"],
+          ["Viento", sys.weather_wind_kmph + " km/h"],
+          ["Lluvia", sys.weather_precip_mm + " mm"]
         ]
       };
       const rows = rowsByScreen[state.screen] || [];
@@ -714,6 +870,8 @@ def web_ui():
         preview.innerHTML = renderHome(sys);
       } else if (state.screen === "system") {
         preview.innerHTML = renderSystemScreen(sys);
+      } else if (state.screen === "weather") {
+        preview.innerHTML = renderWeatherScreen(sys);
       } else {
         preview.innerHTML = renderDetailScreen(state, sys);
       }

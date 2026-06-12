@@ -18,6 +18,16 @@ WEATHER_TTL_SECONDS = 600
 _weather_cache = None
 _weather_cache_at = 0
 
+UNKNOWN_WEATHER = {
+    "temp": "--",
+    "feels_like": "--",
+    "desc": "unknown",
+    "humidity": "--",
+    "wind_kmph": "--",
+    "precip_mm": "--",
+    "observed_at": "--",
+}
+
 
 @dataclass(frozen=True)
 class SystemSnapshot:
@@ -32,7 +42,12 @@ class SystemSnapshot:
     load_avg: str
     process_count: int
     weather_temp: str
+    weather_feels_like: str
     weather_desc: str
+    weather_humidity: str
+    weather_wind_kmph: str
+    weather_precip_mm: str
+    weather_observed_at: str
 
     def to_dict(self):
         return asdict(self)
@@ -161,7 +176,7 @@ def get_weather():
         return _weather_cache
 
     if requests is None:
-        return "--", "unknown"
+        return UNKNOWN_WEATHER
 
     try:
         data = requests.get(
@@ -170,17 +185,25 @@ def get_weather():
         ).json()
 
         current = data["current_condition"][0]
-        _weather_cache = current["temp_C"], current["weatherDesc"][0]["value"]
+        _weather_cache = {
+            "temp": current.get("temp_C", "--"),
+            "feels_like": current.get("FeelsLikeC", "--"),
+            "desc": current.get("weatherDesc", [{"value": "unknown"}])[0].get("value", "unknown"),
+            "humidity": current.get("humidity", "--"),
+            "wind_kmph": current.get("windspeedKmph", "--"),
+            "precip_mm": current.get("precipMM", "--"),
+            "observed_at": current.get("localObsDateTime", "--"),
+        }
         _weather_cache_at = now
         return _weather_cache
     except Exception:
         if _weather_cache:
             return _weather_cache
-        return "--", "unknown"
+        return UNKNOWN_WEATHER
 
 
 def get_system_snapshot():
-    weather_temp, weather_desc = get_weather()
+    weather = get_weather()
 
     return SystemSnapshot(
         local_ip=get_ip(),
@@ -193,6 +216,11 @@ def get_system_snapshot():
         uptime=get_uptime(),
         load_avg=get_load_avg(),
         process_count=get_process_count(),
-        weather_temp=weather_temp,
-        weather_desc=weather_desc,
+        weather_temp=weather["temp"],
+        weather_feels_like=weather["feels_like"],
+        weather_desc=weather["desc"],
+        weather_humidity=weather["humidity"],
+        weather_wind_kmph=weather["wind_kmph"],
+        weather_precip_mm=weather["precip_mm"],
+        weather_observed_at=weather["observed_at"],
     )

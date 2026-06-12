@@ -5,10 +5,18 @@ def render(snapshot):
     image, draw, font = new_canvas()
 
     draw_compact_header(draw, font, "Clima")
-    draw.text((4, 33), "Concepcion", font=font, fill="cyan")
-    draw.text((4, 52), f"{snapshot.weather_temp}C", font=font, fill="cyan")
-    draw.text((4, 70), snapshot.weather_desc[:20], font=font, fill="white")
-    draw_weather_icon(draw, snapshot.weather_desc, x=86, y=45)
+    draw.text((4, 27), "Concepcion", font=font, fill="cyan")
+
+    draw.text((4, 43), f"{snapshot.weather_temp}C", font=font, fill="cyan")
+    draw.text((50, 43), f"ST {snapshot.weather_feels_like}C", font=font, fill="white")
+    draw_weather_icon(draw, snapshot.weather_desc, x=94, y=38)
+
+    draw.text((4, 62), snapshot.weather_desc[:20], font=font, fill="white")
+
+    draw.text((4, 80), f"HUM {snapshot.weather_humidity}%", font=font, fill="yellow")
+    draw.text((70, 80), f"V {snapshot.weather_wind_kmph}k", font=font, fill="yellow")
+
+    draw.text((4, 96), f"LL {snapshot.weather_precip_mm}mm", font=font, fill="green")
 
     draw_footer(draw, font, snapshot)
     return image
