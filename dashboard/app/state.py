@@ -91,7 +91,7 @@ class DashboardController:
 
         if scale > 1:
             width, height = image.size
-            image = image.resize((width * scale, height * scale), Image.Resampling.NEAREST)
+            image = image.resize((width * scale, height * scale), Image.Resampling.LANCZOS)
 
         buffer = BytesIO()
         image.save(buffer, format="PNG")

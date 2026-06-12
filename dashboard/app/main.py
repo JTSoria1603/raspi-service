@@ -138,8 +138,6 @@ def web_ui():
       display: block;
       background: #000;
       border: 1px solid #1f2933;
-      image-rendering: pixelated;
-      image-rendering: crisp-edges;
     }
 
     .controls {
