@@ -47,9 +47,9 @@
       --screen-bg: #f8fbff;
       --screen-text: #071116;
       --screen-muted: #334155;
-      --screen-cyan: #008ca3;
-      --screen-green: #008c2f;
-      --screen-yellow: #a38f00;
+      --screen-cyan: #006d80;
+      --screen-green: #006b28;
+      --screen-yellow: #665a00;
       --screen-blue: #0038ff;
       --screen-tile-bg: #eef5fb;
       --screen-tile-border: #b9c7d5;
@@ -57,7 +57,7 @@
       --screen-shadow: rgba(7, 17, 22, 0.16);
       --screen-icon-cloud: #475569;
       --screen-icon-sun: #f5b700;
-      --screen-icon-rain: #008ca3;
+      --screen-icon-rain: #006d80;
     }
 
     * {
