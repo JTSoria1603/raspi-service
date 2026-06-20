@@ -8,6 +8,7 @@ except ImportError:
 
 
 WEATHER_TTL_SECONDS = 600
+WEATHER_FAILURE_TTL_SECONDS = 15
 
 UNKNOWN_WEATHER = {
     "temp": "--",
@@ -28,10 +29,12 @@ def get_weather():
         if requests is None:
             raise RuntimeError("requests is not installed")
 
-        data = requests.get(
+        response = requests.get(
             f"https://wttr.in/{WEATHER_LOCATION}?format=j1",
             timeout=5,
-        ).json()
+        )
+        response.raise_for_status()
+        data = response.json()
 
         current = data["current_condition"][0]
         icon_url = ""
@@ -52,4 +55,10 @@ def get_weather():
             "observed_at": current.get("localObsDateTime", "--"),
         }
 
-    return cached("weather", WEATHER_TTL_SECONDS, UNKNOWN_WEATHER, load)
+    return cached(
+        "weather",
+        WEATHER_TTL_SECONDS,
+        UNKNOWN_WEATHER,
+        load,
+        failure_ttl_seconds=WEATHER_FAILURE_TTL_SECONDS,
+    )
